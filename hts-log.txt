@@ -1,0 +1,17 @@
+HTTrack3.52-0 launched on Sat, 05 Dec 2026 00:54:01 at https://www.rezzzaudio.cloud/# riskileo:***@https://www.rezzzaudio.cloud/# +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2%f#f -F "Mozilla/5.0 (compatible; HTTrack/3.x; +https://www.httrack.com/)" -%F "<!-- Mirrored from {url} by HTTrack Website Copier/3.x [XR&CO], {date} -->" -%l "en, *" https://www.rezzzaudio.cloud/# riskileo:***@https://www.rezzzaudio.cloud/# -O1 C:\Users\Administrator\Downloads\ZenooStudio +*.png +*.gif +*.jpg +*.jpeg +*.webp +*.avif +*.svg +*.css +*.js +*.woff2 +*.woff +*.ttf +*.otf +*.mp4 +*.webm -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+00:54:03	Error: 	"Unable to get server's address: host name does not exist" (-5) after 2 retries at link riskileo:***@https:/robots.txt (from primary/primary)
+00:54:03	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist) at link riskileo:***@https://www.rezzzaudio.cloud/ (from primary/primary)
+00:54:03	Error: 	"Not Found" (404) at link https://www.rezzzaudio.cloud/audio.mp3 (from https://www.rezzzaudio.cloud/)
+00:54:03	Info: 	Retry after error -5 (Unable to get server's address: host name does not exist) at link riskileo:***@https://www.rezzzaudio.cloud/ (from primary/primary)
+00:54:03	Error: 	"Unable to get server's address: host name does not exist" (-5) after 2 retries at link riskileo:***@https://www.rezzzaudio.cloud/ (from primary/primary)
+
+HTTrack Website Copier/3.52-0 mirror complete in 2 seconds : 9 links scanned, 3 files written (493753 bytes overall) [281663 bytes received at 140831 bytes/sec], 299794 bytes transferred using HTTP compression in 2 files, ratio 28%, 1.6 requests per connection
+(3 errors, 0 warnings, 2 messages)
+(1 links failed to transfer, so the mirror is incomplete)

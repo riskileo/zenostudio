@@ -1,0 +1,6 @@
+date	size'/'remotesize	flags(request:Update,Range state:File response:Modified,Chunked,gZipped)	statuscode	status ('servermsg')	MIME	Etag|Date	URL	localfile	(from URL)
+00:54:02	143751/143751	---MCZ	200	added ('OK')	text/html	etag:W/%2223187-1a23be4c490%22	https://www.rezzzaudio.cloud/	C:/Users/Administrator/Downloads/ZenooStudio/www.rezzzaudio.cloud/index.html	(from )
+00:54:02	149/149	---M--	404	error ('Not%20Found')	text/html	date:Fri,%2004%20Dec%202026%2017:54:02%20GMT	https://www.rezzzaudio.cloud/robots.txt		(from )
+00:54:02	193959/193959	---M--	200	added ('OK')	image/png	etag:W/%222f5a7-1a23be4c490%22	https://www.rezzzaudio.cloud/qris.png	C:/Users/Administrator/Downloads/ZenooStudio/www.rezzzaudio.cloud/qris.png	(from https://www.rezzzaudio.cloud/)
+00:54:02	156043/156043	---M-Z	200	added ('OK')	application/javascript	etag:W/%22b49f-01dee3c7cda231e6%22	https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js	C:/Users/Administrator/Downloads/ZenooStudio/cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js	(from https://www.rezzzaudio.cloud/)
+00:54:03	148/148	---M--	404	error ('Not%20Found')	text/html	date:Fri,%2004%20Dec%202026%2017:54:03%20GMT	https://www.rezzzaudio.cloud/audio.mp3	C:/Users/Administrator/Downloads/ZenooStudio/www.rezzzaudio.cloud/audio.html	(from https://www.rezzzaudio.cloud/)

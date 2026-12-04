@@ -1,0 +1,4330 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!-- Mirrored from https://www.rezzzaudio.cloud/ by HTTrack Website Copier/3.x [XR&CO], Fri, 04 Dec 2026 17:54:02 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZenooStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f3f0ff">
+<style>
+/* ===== zenooaudio — "POP SOUND" · tebal, berwarna, bayangan keras ===== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f3f0ff;--bg-dot:#d6d0f5;--card:#fff;--inner:#f7f5ff;--soft:#ebe6ff;--line:#14112b;
+  --ink:#14112b;--text:#14112b;--text2:#3b3657;--muted:#5d5878;--muted2:#8d88a6;
+  --o:#4f46ff;--o2:#ffd93d;--pink:#ff9ec4;--mint:#7cf0c6;--lilac:#b8b2ff;
+  --ok:#0b9a63;--bad:#e5304a;--border:#d9d3f2;
+  --bd:2px solid #14112b;--hs:4px 4px 0 #14112b;--hs2:3px 3px 0 #14112b;
+}
+html{background:var(--bg)}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(var(--bg-dot) 1.4px,transparent 1.4px);background-size:22px 22px}
+.bg{display:none}
+input[type=file]{display:none}
+audio.hid{display:none!important}
+
+/* HEADER */
+.header{padding:16px 16px 4px}
+.header-in{max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-i{width:42px;height:42px;border-radius:13px;background:var(--o2);border:var(--bd);box-shadow:var(--hs2);transform:rotate(-6deg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.logo-t{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo-t span{font-weight:500;color:var(--muted)}
+.user{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:99px;background:#fff;border:var(--bd);font-size:13px;font-weight:700}
+.user-a{width:28px;height:28px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;overflow:hidden}
+.user-a img{width:100%;height:100%;object-fit:cover}
+.page{max-width:440px;margin:0 auto;padding:14px 14px 120px}
+.theme-switcher{margin:0 0 14px;padding:10px 12px;background:var(--card);border:var(--bd);border-radius:16px;box-shadow:var(--hs2)}
+.theme-controls{display:flex;align-items:center;gap:8px}
+.theme-controls label{font-size:12px;font-weight:800;white-space:nowrap}
+.theme-select{flex:1;min-width:0;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:700 12px "Bricolage Grotesque",sans-serif}
+.theme-color{width:40px;height:36px;padding:3px;border:2px solid var(--ink);border-radius:10px;background:var(--card);cursor:pointer}
+.theme-help{display:block;margin-top:6px;color:var(--muted);font-size:10px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;margin-bottom:16px;padding:22px 18px 18px;border-radius:26px;background:var(--o);color:#fff;border:var(--bd);box-shadow:6px 6px 0 var(--ink)}
+.hero h1{font-size:29px;line-height:1.08;font-weight:800;letter-spacing:-.025em;max-width:11em}
+.hero p{margin-top:10px;font-size:13.5px;line-height:1.5;color:#dcdaff;max-width:20em}
+.hero-tag{position:absolute;top:16px;right:14px;padding:6px 11px;border-radius:99px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);font-size:11px;font-weight:800;transform:rotate(7deg)}
+.wave{display:flex;align-items:flex-end;gap:4px;height:48px;margin-top:18px}
+.wave i{flex:1;height:var(--h);border-radius:4px;background:var(--o2);border:2px solid var(--ink);transform-origin:bottom;animation:grow .55s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes grow{from{transform:scaleY(.05)}to{transform:none}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{padding:12px 14px;border-radius:18px;border:var(--bd);box-shadow:var(--hs2);text-align:left}
+.stat:nth-child(1){background:var(--o2)}.stat:nth-child(2){background:var(--pink)}
+.stat:nth-child(3){background:var(--mint)}.stat:nth-child(4){background:var(--lilac)}
+.stat-k{font-size:12px;font-weight:700}
+.stat-v{font-size:28px;font-weight:700;margin:2px 0 0;font-family:"JetBrains Mono",monospace;letter-spacing:-.04em}
+.stat-s{font-size:9.5px;font-weight:700;letter-spacing:.06em;opacity:.7}
+.plan-chip{display:flex;align-items:center;gap:8px;padding:11px 16px;margin-bottom:16px;border-radius:14px;background:#fff;border:2px dashed var(--ink);font-size:13px}
+.plan-chip-k{font-weight:600;color:var(--muted)}
+.plan-chip-v{font-weight:700;font-family:"JetBrains Mono",monospace;padding:1px 9px;border-radius:7px;background:var(--o2);border:2px solid var(--ink)}
+.plan-chip-s{margin-left:auto;font-weight:700;font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+
+/* DOCK */
+.main-tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(400px,calc(100% - 24px));display:flex;gap:6px;padding:6px;background:#fff;border:var(--bd);border-radius:24px;box-shadow:var(--hs)}
+.main-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 7px;border:2px solid transparent;border-radius:17px;background:transparent;color:var(--muted);font:700 11.5px "Bricolage Grotesque",sans-serif;cursor:pointer;transition:.15s}
+.main-tab .mt-i{font-size:19px;line-height:1.1}
+.main-tab.on{background:var(--o2);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.tab-panel{display:none}.tab-panel.on{display:block}
+
+/* KARTU */
+.card{background:var(--card);border:var(--bd);border-radius:24px;padding:18px 16px;margin-bottom:16px;box-shadow:5px 5px 0 var(--ink)}
+.label{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+.label::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--o2);border:2px solid var(--ink);transform:rotate(12deg)}
+.label.step::before{display:none}
+.label.step em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 13px "JetBrains Mono",monospace}
+.q{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:2px dashed var(--border);font-size:14px}
+.q .l{color:var(--muted);font-weight:500}
+.q .r{font-weight:700;font-family:"JetBrains Mono",monospace;font-size:13px}
+.q .r.ok{color:var(--ok)}
+.tip{margin:12px 0;padding:11px 13px;border-radius:14px;background:#fff8cf;border:2px solid var(--ink);color:var(--text2);font-size:12.5px;line-height:1.55}
+.tip b{color:var(--o)}
+.status{margin-top:10px;padding:11px 14px;border-radius:14px;background:var(--inner);border:2px solid var(--ink);font-size:12.5px;text-align:center;color:var(--muted);font-weight:600}
+.status.ok{background:var(--mint);color:var(--ink);font-weight:700}
+.status.bad{background:#ffd0d6;color:#9b1328;font-weight:700}
+.locked{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+
+/* MODE */
+.mode-grid{display:grid;gap:10px;margin:4px 0}
+.mode-card{position:relative;padding:13px 14px 13px 52px;border-radius:16px;background:#fff;border:var(--bd);cursor:pointer;transition:.12s}
+.mode-card::before{content:"";position:absolute;left:15px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.mode-card.on{background:var(--o2);box-shadow:var(--hs2);transform:translate(-1px,-1px)}
+.mode-card.on::before{background:var(--ink);box-shadow:0 0 0 5px #fff inset}
+.mode-card.lock{opacity:.45}
+.mc-t{font-size:15px;font-weight:800}
+.mc-s{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.4}
+
+/* UPLOAD / LINK */
+.tabs{display:flex;gap:4px;margin:14px 0;padding:4px;background:var(--soft);border:var(--bd);border-radius:99px}
+.tab{flex:1;padding:10px;border:none;border-radius:99px;background:transparent;color:var(--muted);font:700 13.5px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.drop{display:block;text-align:center;cursor:pointer;padding:30px 14px;border:2.5px dashed var(--ink);border-radius:20px;background:var(--inner);transition:.15s}
+.drop:hover{background:#fff8cf}
+.drop-i{font-size:34px;margin-bottom:6px}
+.drop-t{font-size:15px;font-weight:800}
+.drop-s{font-size:12px;color:var(--muted);margin-top:4px;word-break:break-all;font-family:"JetBrains Mono",monospace}
+.inp,.modal input{width:100%;padding:13px 15px;margin-bottom:9px;border-radius:14px;border:var(--bd);background:#fff;color:var(--ink);font:600 14px "Bricolage Grotesque",sans-serif;outline:none}
+.inp:focus,.modal input:focus{box-shadow:3px 3px 0 var(--o)}
+.inp::placeholder,.modal input::placeholder{color:var(--muted2);font-weight:500}
+
+/* TOMBOL */
+.btn{display:block;width:100%;padding:13px 18px;border:var(--bd);border-radius:15px;font:800 14.5px "Bricolage Grotesque",sans-serif;text-align:center;cursor:pointer;transition:transform .08s,box-shadow .08s;box-shadow:var(--hs2);color:var(--ink);background:#fff}
+.btn+.btn{margin-top:10px}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-p{background:var(--o2)}
+.btn-p.busy{background:var(--lilac)}
+.btn-s{background:var(--soft)}
+.btn-g{background:transparent;box-shadow:none;border-style:dashed;color:var(--muted)}
+.btn-d{background:#ffd0d6;color:#9b1328;margin-top:10px}
+
+/* PLAYER */
+.player{margin:14px 0;padding:14px;border-radius:20px;background:var(--inner);border:var(--bd)}
+.player.empty{opacity:.6}
+.player-r{display:flex;align-items:center;gap:14px}
+.play{width:54px;height:54px;border-radius:50%;border:var(--bd);flex-shrink:0;background:var(--o);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--hs2)}
+.play:active{transform:translate(3px,3px);box-shadow:none}
+.play:disabled{background:var(--soft);color:var(--muted2);box-shadow:none}
+.p-info{min-width:0}
+.p-name{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-meta{font-size:12px;color:var(--muted);margin-top:2px;font-family:"JetBrains Mono",monospace}
+.seek{position:relative;height:14px;margin-top:16px;border-radius:99px;background:#fff;border:2px solid var(--ink);overflow:hidden}
+.seek-f{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--o)}
+.times{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-weight:600}
+
+/* PRESET */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.presets button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 4px;border:var(--bd);border-radius:15px;background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;transition:.1s}
+.presets button .ps{font-size:16px;font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:-.03em}
+.presets button .pd{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.25;font-weight:600}
+.presets button.on{background:var(--o2);box-shadow:var(--hs2);transform:translate(-1px,-1px)}
+
+/* SLIDER */
+.sl{margin:18px 0}
+.sl-t{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:800;margin-bottom:10px}
+.sl-t span:last-child{padding:3px 11px;border-radius:99px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;font-family:"JetBrains Mono",monospace}
+input[type=range]{width:100%;height:12px;border-radius:99px;background:#fff;border:2px solid var(--ink);-webkit-appearance:none;appearance:none;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--o2);border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--o2);border:2.5px solid var(--ink)}
+.seek input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;background:none;border:none}
+.trim-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.trim-preview{text-align:center;margin-top:6px;font-size:12.5px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-weight:600}
+
+/* PROGRES */
+.proc-wrap{display:none;margin-top:14px;padding:14px;border-radius:18px;background:var(--lilac);border:var(--bd)}
+.proc-wrap.on{display:block}
+.proc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.proc-label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800}
+.proc-spin{width:15px;height:15px;border-radius:50%;border:3px solid #fff;border-top-color:var(--ink);animation:progSpin .7s linear infinite}
+.proc-pct{font-weight:700;font-family:"JetBrains Mono",monospace}
+.proc-bar{height:14px;border-radius:99px;background:#fff;border:2px solid var(--ink);overflow:hidden}
+.proc-fill{height:100%;width:0;background:repeating-linear-gradient(135deg,var(--o) 0 8px,#6b63ff 8px 16px);transition:width .3s}
+.proc-sub{margin-top:8px;font-size:12px;font-weight:600;word-break:break-all}
+@keyframes progSpin{to{transform:rotate(360deg)}}
+
+/* RIWAYAT */
+.hist-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hist-t .label{margin:0}
+.hist-b{padding:7px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--soft);color:var(--ink);font:800 12px "Bricolage Grotesque",sans-serif;cursor:pointer}
+.hist-list{max-height:330px;overflow-y:auto;padding:2px 4px 6px 2px}
+.hist-i{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:10px;border-radius:18px;background:#fff;border:var(--bd);box-shadow:var(--hs2)}
+.hist-thumb,.hist-ph{width:52px;height:52px;border-radius:13px;flex-shrink:0;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--pink);border:2px solid var(--ink);font-size:22px}
+.hist-body{flex:1;min-width:0}
+.hist-i-t{display:flex;flex-direction:column;gap:2px;margin-bottom:7px}
+.hist-n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;font-weight:800;font-size:14px;line-height:1.25}
+.hist-tm{font-size:11px;color:var(--muted);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{padding:2px 8px;border-radius:8px;background:var(--soft);border:1.5px solid var(--ink);font-size:10.5px;font-weight:700;font-family:"JetBrains Mono",monospace}
+.tag:nth-child(2){background:var(--o2)}.tag:nth-child(3){background:var(--mint)}
+.hist-e{text-align:center;padding:24px;color:var(--muted);font-size:13px;font-weight:600}
+
+/* TOKO */
+.price{margin-top:6px}
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pkg{position:relative;padding:15px 13px;border-radius:20px;background:#fff;border:var(--bd);box-shadow:var(--hs2)}
+.pkg-name{font-size:13.5px;font-weight:800}
+.pkg-price{display:block;margin:4px 0 8px;font-size:18px;font-weight:700;font-family:"JetBrains Mono",monospace;letter-spacing:-.04em}
+.pkg-old{display:block;font-size:11px;color:var(--muted);text-decoration:line-through}
+.pkg .btn{padding:10px;font-size:13.5px;margin-top:8px}
+.deal-badge{position:absolute;top:-9px;right:10px;padding:3px 9px;border-radius:99px;background:var(--bad);color:#fff;border:2px solid var(--ink);font-size:10px;font-weight:800;transform:rotate(4deg)}
+.pkg.feat{grid-column:1/-1;background:var(--o);color:#fff;padding:20px 18px;box-shadow:6px 6px 0 var(--ink)}
+.pkg.feat .pkg-name{color:var(--o2);font-size:14px}
+.pkg.feat .pkg-price{color:#fff;font-size:30px}
+.pkg.feat div[style]{color:var(--o2)!important}
+.ben-list{list-style:none;margin:8px 0 14px}
+.ben-list li{position:relative;padding:6px 0 6px 30px;font-size:13px;line-height:1.4}
+.ben-list li::before{content:"✓";position:absolute;left:0;top:4px;width:21px;height:21px;border-radius:50%;background:var(--o2);color:var(--ink);border:2px solid var(--ink);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.promo-deal{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:12px 14px;border-radius:16px;background:#fff8cf;border:2px dashed var(--ink)}
+.pr{display:flex;justify-content:space-between;padding:9px 12px;margin-bottom:5px;border-radius:12px;background:var(--inner);font-size:13px;color:var(--muted)}
+.pr b{color:var(--o)}
+.ct{display:flex;gap:10px;margin-top:10px}
+.ct a{flex:1;padding:12px 8px;border-radius:15px;border:var(--bd);box-shadow:var(--hs2);text-align:center;text-decoration:none;font-weight:800;font-size:13px;color:var(--ink)}
+.ct a:active{transform:translate(3px,3px);box-shadow:none}
+.wa{background:#4ee38a}.dc{background:#8b95ff}
+
+/* EVENT */
+.event-banner{display:none;margin-bottom:14px;padding:14px 16px;border-radius:20px;background:var(--pink);border:var(--bd);box-shadow:var(--hs)}
+.event-banner.on{display:block}
+.event-banner-in{display:flex;align-items:center;gap:12px}
+.event-ico{font-size:28px}
+.event-txt{flex:1}
+.event-txt b{display:block;font-size:15px;font-weight:800}
+.event-txt span{font-size:12px;font-weight:600}
+.event-cd{padding:6px 11px;border-radius:99px;background:var(--ink);color:var(--o2);font:700 12px "JetBrains Mono",monospace}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(20,17,43,.6)}
+.modal-bg.show{display:flex}
+.modal{width:100%;max-width:440px!important;padding:24px 18px 30px;border-radius:28px 28px 0 0;background:#fff;border:var(--bd);border-bottom:none;animation:sheet .25s ease}
+.modal::before{content:"";display:block;width:46px;height:6px;margin:-10px auto 16px;border-radius:9px;background:var(--ink)}
+.modal h3{margin-bottom:16px;font-size:22px;font-weight:800;text-align:left;letter-spacing:-.02em}
+.modal-a{display:flex;gap:10px;margin-top:8px}
+.modal-a .btn{margin:0;flex:1}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--muted);font-weight:600}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--o);box-shadow:none}
+.qris-box{text-align:center;margin-bottom:14px}
+.qris-box img{width:100%;max-width:230px;border-radius:18px;border:var(--bd);box-shadow:var(--hs2)}
+.qris-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* TOAST */
+.toast-w{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(350px,calc(100% - 20px));display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:12px 15px;border-radius:16px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;border:var(--bd);box-shadow:var(--hs);animation:tin .25s ease}
+.toast.hide{animation:tout .2s ease forwards}
+.toast .i{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--o2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.toast .b{flex:1;line-height:1.4}
+.toast .b b{display:block;font-size:14px;font-weight:800;margin-bottom:1px}
+.toast.ok .i{background:var(--mint)}.toast.err .i{background:#ff8b9a}.toast.info .i{background:var(--lilac)}
+@keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(-8px)}}
+.foot{text-align:center;margin-top:18px;font-size:11.5px;color:var(--muted);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gar{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:99px;background:var(--mint);border:2px solid var(--ink);font-size:10.5px;font-weight:800}
+.garansi-box b{color:var(--ink)}
+.garansi-box{margin-top:14px;line-height:1.7}
+</style>
+<script>
+const THEME_STORAGE_KEY = 'zenoostudio-theme';
+const THEME_PRESETS = {
+  lavender: { bg: '#f3f0ff', accent: '#4f46ff', card: '#ffffff', dot: '#d6d0f5' },
+  ocean: { bg: '#e9f6ff', accent: '#145dbf', card: '#fafdff', dot: '#cde5f5' },
+  sunset: { bg: '#fff1e8', accent: '#ba3f2a', card: '#fffaf6', dot: '#f4d0bf' },
+  mint: { bg: '#eaf8f1', accent: '#08734f', card: '#fbfffd', dot: '#cce8d9' },
+  rose: { bg: '#fff0f5', accent: '#a12e64', card: '#fffafd', dot: '#f1cddd' }
+};
+
+function isThemeHexColor(value) {
+  return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+}
+
+function readThemeSettings() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (!saved) return { preset: 'lavender', ...THEME_PRESETS.lavender };
+    const parsed = JSON.parse(saved);
+    const preset = Object.prototype.hasOwnProperty.call(THEME_PRESETS, parsed.preset)
+      ? parsed.preset
+      : 'custom';
+    const fallback = THEME_PRESETS[preset] || THEME_PRESETS.lavender;
+    return {
+      preset: preset,
+      bg: isThemeHexColor(parsed.bg) ? parsed.bg : fallback.bg,
+      accent: isThemeHexColor(parsed.accent) ? parsed.accent : fallback.accent,
+      card: isThemeHexColor(parsed.card) ? parsed.card : fallback.card,
+      dot: isThemeHexColor(parsed.dot) ? parsed.dot : fallback.dot
+    };
+  } catch (error) {
+    console.warn('Tema tersimpan tidak dapat dibaca:', error);
+    return { preset: 'lavender', ...THEME_PRESETS.lavender };
+  }
+}
+
+let activeThemeSettings = readThemeSettings();
+
+function applyThemeSettings(theme) {
+  const root = document.documentElement;
+  root.style.setProperty('--bg', theme.bg);
+  root.style.setProperty('--bg-dot', theme.dot);
+  root.style.setProperty('--o', theme.accent);
+  root.style.setProperty('--card', theme.card);
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = theme.bg;
+}
+
+function saveThemeSettings() {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(activeThemeSettings));
+  } catch (error) {
+    console.warn('Tema tidak dapat disimpan:', error);
+  }
+}
+
+function initializeThemeSwitcher() {
+  const presetSelect = document.getElementById('theme-preset');
+  const accentPicker = document.getElementById('theme-accent');
+  if (!presetSelect || !accentPicker) return;
+
+  presetSelect.value = THEME_PRESETS[activeThemeSettings.preset] ? activeThemeSettings.preset : 'custom';
+  accentPicker.value = activeThemeSettings.accent;
+  presetSelect.addEventListener('change', function() {
+    const preset = THEME_PRESETS[presetSelect.value];
+    if (!preset) {
+      activeThemeSettings = { ...activeThemeSettings, preset: 'custom' };
+    } else {
+      activeThemeSettings = { preset: presetSelect.value, ...preset };
+      accentPicker.value = activeThemeSettings.accent;
+      applyThemeSettings(activeThemeSettings);
+    }
+    saveThemeSettings();
+  });
+  accentPicker.addEventListener('input', function() {
+    activeThemeSettings = {
+      ...activeThemeSettings,
+      preset: 'custom',
+      accent: accentPicker.value
+    };
+    presetSelect.value = 'custom';
+    applyThemeSettings(activeThemeSettings);
+    saveThemeSettings();
+  });
+}
+
+applyThemeSettings(activeThemeSettings);
+</script>
+</head>
+<body>
+<div class="bg"></div>
+<div class="toast-w" id="toastWrap"></div>
+
+<div class="header">
+  <div class="header-in">
+    <div class="logo">
+      <div class="logo-i">R</div>
+      <div class="logo-t">ZenooStudio</div>
+    </div>
+    <div class="user">
+      <div class="user-a" id="userAvatar">G</div>
+      <span id="chipName">Guest</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <section class="theme-switcher" aria-label="Pemilih warna tema">
+    <div class="theme-controls">
+      <label for="theme-preset">Tema</label>
+      <select class="theme-select" id="theme-preset">
+        <option value="lavender">Lavender</option>
+        <option value="ocean">Ocean</option>
+        <option value="sunset">Sunset</option>
+        <option value="mint">Mint</option>
+        <option value="rose">Rose</option>
+        <option value="custom">Kustom</option>
+      </select>
+      <label for="theme-accent">Aksen</label>
+      <input class="theme-color" type="color" id="theme-accent" aria-label="Pilih warna aksen bebas">
+    </div>
+    <small class="theme-help">Preset mengubah latar, aksen, dan kartu. Pemilih warna mengubah aksen.</small>
+  </section>
+  <div class="hero"><span class="hero-tag">Tanpa pitch</span><h1>Audio kamu, dipercepat sekali tap.</h1><p>Upload atau tempel link, atur speed &amp; dB, lalu unduh MP3-nya.</p><div class="wave"><i style="--h:35%;--i:0"></i><i style="--h:60%;--i:1"></i><i style="--h:85%;--i:2"></i><i style="--h:50%;--i:3"></i><i style="--h:95%;--i:4"></i><i style="--h:65%;--i:5"></i><i style="--h:40%;--i:6"></i><i style="--h:75%;--i:7"></i><i style="--h:100%;--i:8"></i><i style="--h:55%;--i:9"></i><i style="--h:45%;--i:10"></i><i style="--h:90%;--i:11"></i><i style="--h:70%;--i:12"></i><i style="--h:35%;--i:13"></i><i style="--h:80%;--i:14"></i><i style="--h:60%;--i:15"></i><i style="--h:95%;--i:16"></i><i style="--h:50%;--i:17"></i><i style="--h:65%;--i:18"></i><i style="--h:40%;--i:19"></i></div></div>
+    <div class="event-banner" id="eventBanner">
+    <div class="event-banner-in">
+      <span class="event-ico" id="eventIco">🎉</span>
+      <div class="event-txt">
+        <b id="eventTitle">EVENT 5× FREE</b>
+        <span id="eventSub">Limit free naik jadi 5/hari</span>
+      </div>
+      <span class="event-cd" id="eventCountdown">--:--:--</span>
+    </div>
+  </div>
+  <div class="stats stats-4">
+    <div class="stat">
+      <div class="stat-k">Users</div>
+      <div class="stat-v" id="statUsers">—</div>
+      <div class="stat-s">TOTAL</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Premium</div>
+      <div class="stat-v" id="statPremium">—</div>
+      <div class="stat-s">AKTIF</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Online</div>
+      <div class="stat-v" id="statOnline">—</div>
+      <div class="stat-s">SEKARANG</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Musik</div>
+      <div class="stat-v" id="statMusic">—</div>
+      <div class="stat-s">KOMPRES</div>
+    </div>
+  </div>
+  <div class="plan-chip" id="planChipWrap" style="display:none">
+    <span class="plan-chip-k">Plan</span>
+    <span class="plan-chip-v" id="statPlan">—</span>
+    <span class="plan-chip-s" id="statPlanSub">Login diperlukan</span>
+  </div>
+
+  <!-- MAIN TABS -->
+  <div class="main-tabs">
+    <button class="main-tab on" id="tabBtnTools" onclick="switchMainTab('tools')">
+      <span class="mt-i">🎛</span>Tools
+    </button>
+    <button class="main-tab" id="tabBtnToko" onclick="switchMainTab('toko')">
+      <span class="mt-i">🛒</span>Toko
+    </button>
+    <button class="main-tab" id="tabBtnPotong" onclick="switchMainTab('potong')">
+      <span class="mt-i">✂</span>Potong
+    </button>
+  </div>
+
+  <!-- ===== TAB: TOOLS ===== -->
+  <div class="tab-panel on" id="panelTools">
+
+  <!-- LOGIN (Tools) -->
+  <div class="card" id="loginCardTools">
+    <div class="label">Account</div>
+    <div id="guestBtns">
+      <button class="btn btn-s" onclick="openModal('login')">Login</button>
+      <button class="btn btn-s" style="background:#5865F2;color:white;border:none;margin-top:8px" onclick="loginWithDiscord()">
+        Login dengan Discord
+      </button>
+    </div>
+    <div id="loggedBtns" style="display:none">
+      <div class="status ok" id="premiumStatus" style="display:none"></div>
+      <div class="status" id="loginStatus2"></div>
+      <button class="btn btn-s" onclick="redeem()" style="margin-top:8px">Redeem Premium</button>
+      <button class="btn btn-d" id="logoutBtn" onclick="logout()">Keluar</button>
+    </div>
+    <div class="status" id="loginStatus">Belum login · login dulu untuk konversi</div>
+    <div id="discordJoinBox" style="margin-top:12px;display:none">
+      <div class="tip" id="discordJoinStatus" style="margin-top:0;margin-bottom:10px">
+        Bonus Join Server: limit dasar 3 kali, klaim bonus satu kali untuk total 6 kali.
+      </div>
+      <a class="btn btn-s" id="discordInviteBtn" href="https://discord.gg/vBMNmFjnck" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#5865F2;color:white;border:none">
+        Join Server Discord
+      </a>
+      <button class="btn btn-g" id="discordJoinBtn" type="button" onclick="claimDiscordBonus()" style="margin-top:8px;width:100%">
+        Klaim +3 Limit
+      </button>
+    </div>
+  </div>
+
+  <!-- EDITOR -->
+  <div class="card" id="editorArea">
+    <div class="label">Editor</div>
+
+    <div class="q"><span class="l">Daily Limit</span><span class="r" id="limitText">—</span></div>
+    <div class="q" id="planStatusRow" style="display:none"><span class="l">Plan Status</span><span class="r" id="planText"></span></div>
+
+    <div class="label step" style="margin-top:14px"><em>1</em>Pilih mode</div>
+    <div class="mode-grid">
+      <div class="mode-card on" id="modeBypass" onclick="setProcessMode('bypass')">
+        <div class="mc-t">Bypass</div>
+        <div class="mc-s">3x · -6dB<br>Tanpa pitch · Free</div>
+      </div>
+      <div class="mode-card" id="modeManual" onclick="setProcessMode('manual')">
+        <div class="mc-t">Manual</div>
+        <div class="mc-s">Atur sendiri<br>speed / dB</div>
+      </div>
+      <div class="mode-card" id="modeClean" onclick="setProcessMode('clean')">
+        <div class="mc-t">Clean Only</div>
+        <div class="mc-s">Rapikan ulang<br>file sudah edit</div>
+      </div>
+    </div>
+    <div class="tip" id="modeTip"><b>Bypass</b> · edit baru (3x). <b>Clean</b> · rapikan file yang sudah pernah di-edit (1x, lebih bersih). <b>Manual</b> · atur sendiri.</div>
+
+    <div class="label step" style="margin-top:18px;margin-bottom:0"><em>2</em>Ambil audio</div>
+    <div class="tabs">
+      <button class="tab on" id="btnUploadMode" onclick="switchMode('upload')">Upload</button>
+      <button class="tab" id="btnLinkMode" onclick="switchMode('link')">Dari Link</button>
+    </div>
+
+    <div id="uploadMode">
+      <label class="drop" for="audioFile">
+        <div class="drop-i">☁</div>
+        <div class="drop-t">Klik atau tarik file audio</div>
+        <div class="drop-s" id="fileName">MP3 · WAV · OGG</div>
+      </label>
+      <input type="file" id="audioFile" accept="audio/*" multiple>
+    </div>
+
+    <div id="linkMode" style="display:none">
+      <input class="inp" type="text" id="linkInput" placeholder="Tempel link YouTube / TikTok / SoundCloud">
+      <div id="linkInputsPro" style="display:none">
+        <input class="inp" type="text" id="linkInput1" placeholder="Link 1 — YouTube / TikTok / SoundCloud">
+        <input class="inp" type="text" id="linkInput2" placeholder="Link 2 (opsional)">
+        <input class="inp" type="text" id="linkInput3" placeholder="Link 3 (opsional)">
+        <input class="inp" type="text" id="linkInput4" placeholder="Link 4 (opsional)">
+        <input class="inp" type="text" id="linkInput5" placeholder="Link 5 (opsional)">
+      </div>
+      <button class="btn btn-p" id="ambilLinkBtn" onclick="ambilAudioDariLink()">Ambil Audio dari Link</button>
+      <div class="tip" id="linkTip"><b>Akses Link</b> · Free & Permanen (1 link) · Pro (5 link) · YT/TikTok/SC</div>
+    </div>
+
+    <div class="player empty" id="playerBox">
+      <div class="player-r">
+        <button class="play" id="playBtn" disabled>▶</button>
+        <div class="p-info">
+          <div class="p-name" id="playerTitle">Belum ada audio</div>
+          <div class="p-meta" id="playerSub">Pilih file untuk preview</div>
+        </div>
+      </div>
+      <div class="seek">
+        <div class="seek-f" id="seekFill"></div>
+        <input type="range" id="seekBar" min="0" max="1000" value="0" step="1">
+      </div>
+      <div class="times"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+      <audio id="player" class="hid" preload="metadata"></audio>
+    </div>
+
+    <div class="label step" style="margin-top:18px"><em>3</em>Atur suara</div>
+    <div class="presets">
+      <button type="button" onclick="setPreset(2.0,-4,this)">
+        <span class="ps">2.0x</span>
+        <span class="pd">-4 dB</span>
+      </button>
+      <button type="button" onclick="setPreset(2.3,-4,this)">
+        <span class="ps">2.3x</span>
+        <span class="pd">-4 dB</span>
+      </button>
+      <button type="button" onclick="setPreset(2.5,-5,this)">
+        <span class="ps">2.5x</span>
+        <span class="pd">-5 dB</span>
+      </button>
+      <button type="button" onclick="setPreset(2.7,-5,this)">
+        <span class="ps">2.7x</span>
+        <span class="pd">-5 dB</span>
+      </button>
+      <button type="button" onclick="setPreset(3.0,-6,this)" class="on" id="preset3x">
+        <span class="ps">3.0x ★</span>
+        <span class="pd">-6 dB<br>Recommend</span>
+      </button>
+      <button type="button" onclick="setPreset(3.3,-8,this)">
+        <span class="ps">3.3x</span>
+        <span class="pd">-8 dB</span>
+      </button>
+    </div>
+
+    <div class="sl">
+      <div class="sl-t"><span>Speed</span><span id="speedText">3.0x</span></div>
+      <input type="range" id="speed" min="0.5" max="5" step="0.1" value="3.0">
+    </div>
+    <div class="sl">
+      <div class="sl-t"><span>dB</span><span id="dbText">-6 dB</span></div>
+      <input type="range" id="db" min="-20" max="20" value="-6">
+    </div>
+
+    <div class="tip" id="descBox"><b>Rekomendasi: 3.0x / -6dB</b> · In Game ≈ <b>0.33</b><br><span style="opacity:.85">Tanpa pitch · lebih aman volume · cocok Roblox</span></div>
+    <button class="btn btn-p" id="downloadBtn" disabled style="margin-top:12px">Konversi & Download MP3</button>
+    <div class="proc-wrap" id="procWrap" aria-live="polite">
+      <div class="proc-head">
+        <div class="proc-label"><span class="proc-spin"></span><span id="procLabel">Memproses...</span></div>
+        <div class="proc-pct" id="procPct">0%</div>
+      </div>
+      <div class="proc-bar"><div class="proc-fill" id="procFill"></div></div>
+      <div class="proc-sub" id="procSub">Siap</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hist-t">
+      <div class="label">History · 12 jam</div>
+      <button class="hist-b" type="button" onclick="renderHistory()">Refresh</button>
+    </div>
+    <div class="hist-list" id="histList"><div class="hist-e">Belum ada riwayat</div></div>
+  </div>
+
+  </div><!-- /panelTools -->
+
+  <!-- ===== TAB: TOKO ===== -->
+  <div class="tab-panel" id="panelToko">
+  <div class="card" id="accountCard">
+    <div class="label">Toko</div>
+    <div class="tip" style="margin-top:0;margin-bottom:12px">Login ada di tab <b>Tools</b>. Di sini kamu bisa beli / perpanjang Premium.</div>
+    <div class="price" style="margin-top:0;border-top:none;padding-top:0">
+      <div id="storePremiumBlock">
+        <div class="label" style="margin-bottom:10px">Store Premium</div>
+        <div class="tip" style="margin-top:0;margin-bottom:12px">
+          Jika kalian <b>kehabisan limit</b>, silakan hubungi admin untuk beli / perpanjang Premium.
+        </div>
+        <div class="store-grid" style="margin-top:12px">
+          <div class="pkg">
+            <div class="pkg-name">1 Hari</div>
+            <div class="pkg-price">Rp 20.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited + <b style="color:#f97316">5 link</b></div>
+            <div style="font-size:10px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 10</div>
+            <button class="btn btn-p" onclick="openBeli('1hari',20000,'1 Hari')">Beli</button>
+          </div>
+          <div class="pkg">
+            <div class="pkg-name">2 Hari</div>
+            <div class="pkg-price">Rp 30.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited</div>
+            <div style="font-size:10px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 10</div>
+            <button class="btn btn-p" onclick="openBeli('2hari',30000,'2 Hari')">Beli</button>
+          </div>
+          <div class="pkg">
+            <div class="pkg-name">3 Hari</div>
+            <div class="pkg-price">Rp 40.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited</div>
+            <div style="font-size:10px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 10</div>
+            <button class="btn btn-p" onclick="openBeli('3hari',40000,'3 Hari')">Beli</button>
+          </div>
+          <div class="pkg">
+            <div class="pkg-name">7 Hari</div>
+            <div class="pkg-price">Rp 70.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited</div>
+            <div style="font-size:10px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 15</div>
+            <button class="btn btn-p" onclick="openBeli('7hari',70000,'7 Hari')">Beli</button>
+          </div>
+          <div class="pkg" id="pkg30">
+            <div class="pkg-name">30 Hari</div>
+            <div class="pkg-price">Rp 150.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited</div>
+            <div style="font-size:10px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 50</div>
+            <button class="btn btn-p" id="btn30" onclick="openBeli('30hari',150000,'30 Hari')">Beli</button>
+          </div>
+          <div class="pkg" id="pkgPermanen">
+            <div class="pkg-name">Permanen</div>
+            <div class="pkg-price">Rp 300.000</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600">Unlimited · selamanya</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:600"><b style="color:#f97316">1 link</b> · YT / TikTok / SC</div>
+            <div style="font-size:10px;color:var(--muted);margin-bottom:8px;font-weight:600">Audio 320kbps · unlimited</div>
+            <div class="gar">🛡 Garansi 1x</div>
+            <button class="btn btn-p" id="btnPermanen" onclick="openBeli('permanen',300000,'Permanen')">Beli</button>
+          </div>
+          <div class="pkg feat" id="pkgPro">
+            <div class="pkg-name">Pro</div>
+            <div class="pkg-price-wrap" style="text-align:left">
+              <span class="pkg-price" id="pricePro">Rp 600.000</span>
+            </div>
+            <div style="font-size:11px;color:var(--ok);margin-bottom:8px;font-weight:700">Stock: 50</div>
+            <ul class="ben-list">
+              <li><b>5 link</b> sekaligus · YT / TikTok / SoundCloud</li>
+              <li><b>Unlimited</b> konversi · selamanya</li>
+              <li>Mode Bypass · Manual · Clean Only</li>
+              <li>Upload file unlimited · semua preset</li>
+              <li><b>Garansi selamanya</b> · klaim tanpa batas</li>
+            </ul>
+            <button class="btn btn-p" id="btnPro" onclick="openBeli('permanen_pro',600000,'Pro')">Beli Pro · 600K</button>
+          </div>
+        </div>
+<div class="tip garansi-box"><b>🛡 Apa itu garansi?</b><br>
+<b>Permanen · Garansi 1x</b> — kalau premium kamu hilang atau bermasalah, admin pulihkan <b>1 kali</b>.<br>
+<b>Pro · Garansi selamanya</b> — sama, tapi bisa diklaim <b>setiap kali</b> ada masalah, tanpa batas jumlah.<br>
+Klaim lewat WhatsApp / Discord admin, sertakan username &amp; bukti pembelian.</div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="label" style="margin-bottom:10px">Dukungan · Live Chat</div>
+        <div class="ct" style="margin-top:0">
+          <a class="dc" href="https://discord.gg/mURvUzW54" target="_blank">🎮 Join Grup Discord</a>
+          <a class="wa" href="https://wa.me/6283135744309?text=Halo%20Admin%20ZenooStudio%2C%20saya%20butuh%20bantuan" target="_blank">💬 Chat WhatsApp</a>
+        </div>
+        <div class="tip" style="margin-top:10px">Login Discord mendapat kuota dasar 3 kali. Klaim bonus Join Server di kartu Account untuk tambahan 3 kali; Plan FREE dari kode redeem tetap terpisah.</div>
+        <div class="ct" style="margin-top:8px">
+          <a class="dc" href="https://discord.com/users/rezzzstudio" target="_blank" style="opacity:.9">💬 Chat Admin Discord</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div><!-- /panelToko -->
+
+  <!-- ===== TAB: POTONG ===== -->
+  <div class="tab-panel" id="panelPotong">
+  <div class="card" id="trimArea">
+    <div class="label">Potong Musik</div>
+    <div class="tip" style="margin-top:0;margin-bottom:12px">Potong bagian audio yang kamu mau. Atur <b>Start</b> &amp; <b>End</b>, lalu download.</div>
+
+    <label class="drop" for="trimFile">
+      <div class="drop-i">✂</div>
+      <div class="drop-t">Pilih file audio</div>
+      <div class="drop-s" id="trimFileName">MP3 · WAV · OGG</div>
+    </label>
+    <input type="file" id="trimFile" accept="audio/*">
+
+    <div class="player empty" id="trimPlayerBox" style="margin-top:12px">
+      <div class="player-r">
+        <button class="play" id="trimPlayBtn" disabled>▶</button>
+        <div class="p-info">
+          <div class="p-name" id="trimPlayerTitle">Belum ada audio</div>
+          <div class="p-meta" id="trimPlayerSub">Pilih file dulu</div>
+        </div>
+      </div>
+      <div class="seek">
+        <div class="seek-f" id="trimSeekFill"></div>
+        <input type="range" id="trimSeekBar" min="0" max="1000" value="0" step="1">
+      </div>
+      <div class="times"><span id="trimTimeCur">0:00</span><span id="trimTimeDur">0:00</span></div>
+      <audio id="trimPlayer" class="hid" preload="metadata"></audio>
+    </div>
+
+    <div class="trim-times">
+      <div class="sl">
+        <div class="sl-t"><span>Start</span><span id="trimStartText">0:00</span></div>
+        <input type="range" id="trimStart" min="0" max="1000" value="0" step="1">
+      </div>
+      <div class="sl">
+        <div class="sl-t"><span>End</span><span id="trimEndText">0:00</span></div>
+        <input type="range" id="trimEnd" min="0" max="1000" value="1000" step="1">
+      </div>
+    </div>
+    <div class="trim-preview" id="trimPreview">Durasi potong: —</div>
+
+    <button class="btn btn-p" id="trimDownloadBtn" disabled style="margin-top:14px">Potong & Download MP3</button>
+    <div class="tip">Gratis · tanpa login · file dipotong di browser (tidak diupload).</div>
+  </div>
+  </div><!-- /panelPotong -->
+
+  <div class="foot">© 2026 ZenooStudio</div>
+</div>
+
+<div class="modal-bg" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Daftar</h3>
+    <input type="text" id="modalUsername" placeholder="Username" autocomplete="username">
+    <input type="password" id="modalPassword" placeholder="Password" autocomplete="current-password">
+    <label class="chk" id="rememberRow" style="display:none">
+      <input type="checkbox" id="rememberMe" checked>
+      <span>Simpan login</span>
+    </label>
+    <div class="modal-a">
+      <button class="btn btn-g" onclick="closeModal()">Batal</button>
+      <button class="btn btn-p" id="modalSubmit" onclick="submitModal()">Daftar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BELI -->
+<div class="modal-bg" id="beliModal">
+  <div class="modal" style="max-width:340px">
+    <h3 id="beliTitle">Beli Premium</h3>
+    <div class="qris-box">
+      <img src="qris.png" alt="QRIS ZenooStudio">
+      <div class="qris-note">
+        Scan QRIS sesuai harga paket.<br>
+        Setelah transfer, isi form di bawah.
+      </div>
+    </div>
+    <input class="inp" type="tel" id="beliWA" placeholder="Nomor WhatsApp (08...)" inputmode="numeric">
+    <label for="beliBukti" class="btn btn-s" style="display:block;text-align:center;margin-bottom:8px;cursor:pointer">
+      📷 Pilih / Upload Bukti TF
+    </label>
+    <input type="file" id="beliBukti" accept="image/*" style="display:none">
+    <div id="beliBuktiName" style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;min-height:16px"></div>
+    <div class="modal-a">
+      <button class="btn btn-s" onclick="closeBeli()">Batal</button>
+      <button class="btn btn-p" id="beliSubmit" onclick="submitBeli()">Kirim Bukti</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REDEEM -->
+<div class="modal-bg" id="redeemModal">
+  <div class="modal" style="max-width:320px">
+    <h3>Redeem Premium</h3>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin:-8px 0 14px;line-height:1.4">
+      Masukkan kode yang didapat setelah pembayaran
+    </p>
+    <input class="inp" type="text" id="redeemCode" placeholder="Contoh: ZENOO7HARI" autocomplete="off" style="text-transform:uppercase;text-align:center;letter-spacing:.06em;font-weight:700">
+    <div class="modal-a">
+      <button class="btn btn-s" onclick="closeRedeem()">Batal</button>
+      <button class="btn btn-p" id="redeemSubmit" onclick="submitRedeem()">Redeem</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL PROMO / NOTIF TENGAH -->
+<div class="modal-bg" id="promoModal" style="z-index:120">
+  <div class="modal" style="max-width:340px;text-align:center">
+    <div id="promoIcon" style="font-size:40px;margin-bottom:10px">🔥</div>
+    <h3 id="promoTitle" style="margin-bottom:12px">Diskon Besar</h3>
+    <div id="promoMsg" style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:20px;text-align:left"></div>
+    <button class="btn btn-p" id="promoOkBtn" onclick="closePromo(true)">Beli Sekarang</button>
+  </div>
+</div>
+
+<script src="../cdn.jsdelivr.net/npm/lamejs%401.2.1/lame.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = window.supabase.createClient('https://qixtgjqyacdtlsjqwwnd.supabase.co','sb_publishable_AF1qRwYZG-l8QbOUOHkGXg_MUAvMaLi');
+const REZZ_API = "/api/download";
+const FREE_LIMIT = 2;
+const FREE_EVENT_LIMIT = 5; // limit free saat event 24 jam
+const FREE_DISCORD_LIMIT = 3; // boost untuk akun manual yang terverifikasi sebagai member Discord
+const DEFAULT_DAILY_LIMIT = 6;
+const DISCORD_BASE_LIMIT = 3;
+const DISCORD_JOIN_BONUS = 3;
+const REDEEM_FREE_LIMIT = 3;
+const LINK_LIMIT_PERM = 1; // Permanen: 1 link
+const LINK_LIMIT_FREE = 1; // Free: 1 link (tetap kena limit harian free)
+const LINK_LIMIT_PRO = 5;  // Pro / Trial Pro: 5 link
+const DISCORD_INVITE = 'https://discord.gg/vBMNmFjnck'; // ZenooStudio
+const DISCORD_GUILD_ID = '1518772199748665457'; // Zenoo Studio
+const MAX_SIZE_FREE = 10 * 1024 * 1024;
+const MAX_SIZE_PREM = null; // Premium & Pro: TANPA BATAS ukuran file
+const MAX_DUR_FREE = 780;  // Free: max upload ~13 menit
+const MAX_DUR_PREM = 999999;  // Premium & Pro: TANPA BATAS durasi upload
+const MAX_DUR_OUT = 400;   // Free saja: max hasil download 400s (aman Roblox). Premium/Pro: TANPA BATAS
+/** Batas harian premium pendek: 3hari=25, 7hari=80. null = unlimited */
+const PREM_LIMIT_1D = 15;
+const PREM_LIMIT_2D = 15;
+const PREM_LIMIT_3D = 20;
+const PREM_LIMIT_7D = 30;
+const PREM_LIMIT_30D = 50;
+const PREM_LIMIT_PERM = 100;
+/** Event free boost: aktif 1x/minggu (Jumat 00:00 lokal, 24 jam) */
+const EVENT_WEEKDAY = 5; // 0=Min ... 5=Jumat ... 6=Sabtu
+const EVENT_DURATION_MS = 24 * 60 * 60 * 1000;
+/** Mulai sekarang: event dipaksa aktif dari timestamp ini selama 24 jam, lalu lanjut jadwal mingguan */
+const EVENT_FORCE_START = new Date('2026-08-11T00:53:00+08:00'); // WITA — mulai sekarang
+
+/** Store promo: force window 3 hari dari mulai, setelah itu ikut jadwal mingguan (Minggu 00:00, 3 hari). */
+const STORE_PROMO_WEEKDAY = 0; // 0=Minggu
+const STORE_PROMO_DURATION_MS = 3 * 24 * 60 * 60 * 1000; // 3 hari
+const STORE_PROMO_FORCE_DURATION_MS = 14 * 24 * 60 * 60 * 1000; // 14 hari — notif aktif lagi
+const STORE_PROMO_FORCE_START = new Date('2026-11-18T00:00:00+08:00'); // WITA — promo aktif lagi
+const PRICE_PERM_NORMAL = 299000;
+const PRICE_PERM_PROMO = 89000;
+const PRICE_PRO_NORMAL = 129000;
+const PRICE_PRO_PROMO = 50000;
+const PRICE_30_NORMAL = 100000;
+const PRICE_30_PROMO = 40000;
+const MAX_DEVICES = 3;
+
+/** device_id di DB bisa string lama (1 device) atau JSON array max MAX_DEVICES */
+function parseDeviceList(val) {
+  if (!val) return [];
+  try {
+    const s = String(val).trim();
+    if (s.startsWith('[')) {
+      const arr = JSON.parse(s);
+      return Array.isArray(arr) ? arr.map(String).filter(Boolean).slice(0, MAX_DEVICES) : [s];
+    }
+  } catch (_) {}
+  return [String(val)];
+}
+function serializeDeviceList(arr) {
+  const unique = [];
+  const seen = {};
+  (arr || []).forEach(function (id) {
+    id = String(id || '').trim();
+    if (id && !seen[id]) { seen[id] = true; unique.push(id); }
+  });
+  return JSON.stringify(unique.slice(0, MAX_DEVICES));
+}
+function deviceListHas(list, id) {
+  if (!id) return false;
+  return (list || []).indexOf(String(id)) !== -1;
+}
+/** Tambah device ke list. Jika penuh, buang yang paling lama (index 0). Return { list, kicked } */
+function addDeviceToList(list, newId) {
+  list = (list || []).slice();
+  newId = String(newId || '').trim();
+  if (!newId) return { list: list, kicked: null };
+  if (deviceListHas(list, newId)) {
+    // pindah ke akhir (paling baru)
+    list = list.filter(function (x) { return x !== newId; });
+    list.push(newId);
+    return { list: list.slice(-MAX_DEVICES), kicked: null };
+  }
+  let kicked = null;
+  if (list.length >= MAX_DEVICES) {
+    kicked = list.shift();
+  }
+  list.push(newId);
+  return { list: list.slice(0, MAX_DEVICES), kicked: kicked };
+}
+
+let currentFiles = [], isLoggedIn = false, isPremium = false, isPro = false, isPermanent = false, isDiscordMember = false, modalMode = 'daftar';
+let activeUser = null;
+
+// Nama asli dipisahkan dari File.name supaya nama dari server/API yang random
+// tidak pernah dipakai sebagai nama hasil.
+let originalFileNames = [];
+/** null = unlimited (saat premium panjang / pro / permanen) */
+let premiumDailyLimit = null;
+
+let processMode = 'bypass'; // bypass | manual | clean
+
+function setProcessMode(mode) {
+  if (!isLoggedIn) return toast('Login dulu.','info','Perlu login');
+  // Clean terbuka untuk semua (rapikan file yang sudah di-edit)
+  processMode = mode;
+  ['bypass','manual','clean'].forEach(function(m) {
+    const el = $('mode' + m.charAt(0).toUpperCase() + m.slice(1));
+    if (el) el.classList.toggle('on', m === mode);
+  });
+  const tip = $('modeTip');
+  if (mode === 'bypass') {
+    setPreset(3.0, -6, $('preset3x'));
+    if (tip) tip.innerHTML = '<b>Bypass</b> aktif · <b>3.0x / -6dB</b> · tanpa pitch · proses bersih · cocok Roblox · free & premium.';
+    toast('Bypass: 3x / -6dB · tanpa pitch','ok','Mode');
+  } else if (mode === 'clean') {
+    // Rapikan ulang: JANGAN percepat lagi (file sudah pernah di-edit)
+    if ($('speed')) $('speed').value = 1;
+    if ($('db')) $('db').value = 0;
+    updateSpeed(1); updateDb(0);
+    document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));
+    if (tip) tip.innerHTML = '<b>Clean Only</b> · upload file yang <b>sudah di-edit</b> · proses 1x / 0dB · tanpa pitch.';
+    toast('Clean: rapikan file yang sudah di-edit','ok','Mode');
+  } else {
+    if (tip) tip.innerHTML = '<b>Manual</b> · atur speed & dB sendiri. Preset tetap bisa dipakai. Pitch dimatikan.';
+    toast('Manual editor','ok','Mode');
+  }
+  updateModeLocks();
+}
+
+function updateModeLocks() {
+  // Clean & Bypass terbuka
+  const elClean = $('modeClean');
+  if (elClean) elClean.classList.remove('lock');
+  const elBypass = $('modeBypass');
+  if (elBypass) elBypass.classList.remove('lock');
+  if (false && !isPremium && processMode === 'clean') {
+    processMode = 'bypass';
+    if ($('modeClean')) $('modeClean').classList.remove('on');
+    if ($('modeBypass')) $('modeBypass').classList.add('on');
+    if ($('modeManual')) $('modeManual').classList.remove('on');
+    setPreset(3.0, -6, $('preset3x'));
+  }
+}
+
+
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ('0000000' + (h >>> 0).toString(16)).slice(-8);
+}
+function getBrowserFingerprint() {
+  try {
+    const parts = [
+      navigator.userAgent || '',
+      navigator.language || '',
+      (navigator.languages || []).join(',') || '',
+      screen.width + 'x' + screen.height + 'x' + (screen.colorDepth || ''),
+      new Date().getTimezoneOffset(),
+      navigator.hardwareConcurrency || '',
+      navigator.platform || '',
+      navigator.maxTouchPoints || 0,
+      (typeof window.devicePixelRatio !== 'undefined' ? window.devicePixelRatio : ''),
+      !!window.sessionStorage,
+      !!window.localStorage,
+      !!window.indexedDB
+    ];
+    try {
+      const c = document.createElement('canvas');
+      c.width = 120; c.height = 40;
+      const ctx = c.getContext('2d');
+      if (ctx) {
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillStyle = '#f60';
+        ctx.fillRect(0, 0, 80, 20);
+        ctx.fillStyle = '#069';
+        ctx.fillText('rezzz-fp', 2, 2);
+        parts.push(c.toDataURL().slice(-48));
+      }
+    } catch (_) {}
+    return 'fp_' + simpleHash(parts.join('|'));
+  } catch (_) {
+    return 'fp_unknown';
+  }
+}
+const deviceId = (() => {
+  let id = localStorage.getItem('deviceId');
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('deviceId', id);
+  }
+  return id;
+})();
+const fingerprint = getBrowserFingerprint();
+try {
+  if (!document.cookie.includes('rezz_did=')) {
+    document.cookie = 'rezz_did=' + deviceId + ';path=/;max-age=31536000;SameSite=Lax';
+  }
+  if (!document.cookie.includes('rezz_fp=')) {
+    document.cookie = 'rezz_fp=' + fingerprint + ';path=/;max-age=31536000;SameSite=Lax';
+  }
+} catch (_) {}
+function getCookie(name) {
+  try {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch (_) { return null; }
+}
+const effectiveDeviceId = getCookie('rezz_did') || deviceId;
+const effectiveFp = getCookie('rezz_fp') || fingerprint;
+
+function $(id) { return document.getElementById(id); }
+function toast(msg, type, title) {
+  type = type || 'info';
+  const w = $('toastWrap');
+  if (!w) return;
+  const icons = { ok:'✓', err:'✕', info:'✦' };
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = '<span class="i">' + (icons[type]||'✦') + '</span><span class="b">' + (title?'<b>'+title+'</b>':'') + msg + '</span>';
+  w.appendChild(el);
+  setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 220); }, 3000);
+}
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) return '0:00';
+  return Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+}
+function pickUserRow(rows) {
+  if (!rows||!rows.length) return null;
+  if (rows.length===1) return rows[0];
+  const now = Date.now();
+  return rows.find(r => {
+    const f = r.is_premium===true||r.is_premium==='true'||r.is_premium===1;
+    if (!f) return false;
+    if (!r.premium_until) return true;
+    const t = new Date(r.premium_until).getTime();
+    return !isNaN(t) && t > now;
+  }) || rows[0];
+}
+function dbFlagEnabled(value) {
+  return value === true || value === 'true' || value === 1 || value === '1';
+}
+function setActiveUserFromRow(row, loginMethod) {
+  if (!row || !row.username) {
+    activeUser = null;
+    return;
+  }
+  const previousMethod = activeUser && activeUser.username === row.username
+    ? activeUser.login_method
+    : null;
+  const resolvedMethod = loginMethod || previousMethod || 'manual';
+  activeUser = {
+    username: row.username,
+    is_admin: row.is_admin === true,
+    login_method: resolvedMethod,
+    is_premium: row.is_premium,
+    is_pro: row.is_pro,
+    discord_member: dbFlagEnabled(row.discord_member),
+    plan: row.plan || null,
+    premium_until: row.premium_until || null,
+    daily_limit: row.daily_limit
+  };
+}
+
+function setPlayerUI(has, title) {
+  const box = $('playerBox'), btn = $('playBtn');
+  if (has) {
+    box.classList.remove('empty');
+    if (btn) btn.disabled = false;
+    if ($('playerTitle')) $('playerTitle').textContent = title || 'Preview';
+    if ($('playerSub')) $('playerSub').textContent = 'Speed ' + $('speed').value + 'x · ' + $('db').value + ' dB';
+  } else {
+    box.classList.add('empty');
+    if (btn) { btn.disabled = true; btn.textContent = '▶'; }
+    if ($('playerTitle')) $('playerTitle').textContent = 'Belum ada audio';
+    if ($('playerSub')) $('playerSub').textContent = 'Pilih file untuk preview';
+    if ($('seekFill')) $('seekFill').style.width = '0%';
+    if ($('seekBar')) $('seekBar').value = 0;
+    if ($('timeCur')) $('timeCur').textContent = '0:00';
+    if ($('timeDur')) $('timeDur').textContent = '0:00';
+  }
+}
+function showLoggedUI(logged) {
+  if ($('guestBtns')) $('guestBtns').style.display = logged ? 'none' : 'block';
+  if ($('loggedBtns')) $('loggedBtns').style.display = logged ? 'block' : 'none';
+  if ($('loginStatus')) $('loginStatus').style.display = logged ? 'none' : 'block';
+  if (logged && $('loginStatus2')) {
+    $('loginStatus2').textContent = 'Login: ' + (localStorage.getItem('loginUser') || '');
+  }
+}
+
+/** Event free 5x: 1x per minggu, atau force-start 24 jam dari EVENT_FORCE_START */
+function getFreeEventWindow() {
+  const now = new Date();
+  // 1) Force window (mulai sekarang)
+  if (EVENT_FORCE_START && !isNaN(EVENT_FORCE_START.getTime())) {
+    const fStart = new Date(EVENT_FORCE_START);
+    const fEnd = new Date(fStart.getTime() + EVENT_DURATION_MS);
+    if (now >= fStart && now < fEnd) {
+      // next = Jumat setelah force berakhir
+      const next = new Date(fEnd);
+      next.setHours(0, 0, 0, 0);
+      const d = next.getDay();
+      const add = (EVENT_WEEKDAY - d + 7) % 7;
+      next.setDate(next.getDate() + (add === 0 ? 7 : add));
+      return { start: fStart, end: fEnd, next, active: true };
+    }
+  }
+  // 2) Jadwal mingguan (Jumat 00:00 lokal, 24 jam)
+  const day = now.getDay();
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  const diff = (day - EVENT_WEEKDAY + 7) % 7;
+  start.setDate(start.getDate() - diff);
+  const end = new Date(start.getTime() + EVENT_DURATION_MS);
+  const active = now >= start && now < end;
+  let next = new Date(start);
+  if (now >= end) next.setDate(next.getDate() + 7);
+  // kalau force belum lewat sepenuhnya tapi sudah lewat active, next tetap dari force end → Jumat
+  if (EVENT_FORCE_START && !isNaN(EVENT_FORCE_START.getTime())) {
+    const fEnd = new Date(EVENT_FORCE_START.getTime() + EVENT_DURATION_MS);
+    if (now < fEnd) {
+      // masih di dalam force window (sudah di-handle di atas)
+    } else if (now >= fEnd && next < fEnd) {
+      next = new Date(fEnd);
+      next.setHours(0, 0, 0, 0);
+      const d = next.getDay();
+      const add = (EVENT_WEEKDAY - d + 7) % 7;
+      next.setDate(next.getDate() + (add === 0 ? 7 : add));
+    }
+  }
+  return { start, end, next, active };
+}
+function isFreeEventActive() {
+  return getFreeEventWindow().active;
+}
+
+/** Cek membership Discord; member akun manual mendapat limit 3 kali. */
+async function verifyDiscordMembership() {
+  if (activeUser && activeUser.login_method === 'discord') {
+    isDiscordMember = dbFlagEnabled(activeUser.discord_member);
+    return isDiscordMember;
+  }
+  isDiscordMember = false;
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return false;
+    const token = session.provider_token;
+    // Hanya valid jika login Discord
+    const isDiscord = (session.user && session.user.app_metadata && session.user.app_metadata.provider === 'discord')
+      || (session.user && session.user.identities && session.user.identities.some(function (i) { return i.provider === 'discord'; }));
+    if (!isDiscord || !token) {
+      // Fallback: baca flag di DB (kalau pernah diverifikasi)
+      const username = localStorage.getItem('loginUser');
+      if (username) {
+        try {
+          const { data } = await sb.from('rezzz-audio').select('discord_member').eq('username', username).maybeSingle();
+          if (data && (data.discord_member === true || data.discord_member === 'true' || data.discord_member === 1)) {
+            isDiscordMember = true;
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+    const res = await fetch('https://discord.com/api/users/@me/guilds', {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (!res.ok) {
+      // Token expired / scope kurang — coba flag DB
+      const username = localStorage.getItem('loginUser');
+      if (username) {
+        try {
+          const { data } = await sb.from('rezzz-audio').select('discord_member').eq('username', username).maybeSingle();
+          if (data && (data.discord_member === true || data.discord_member === 'true' || data.discord_member === 1)) {
+            isDiscordMember = true;
+            return true;
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+    const guilds = await res.json();
+    const inGuild = Array.isArray(guilds) && guilds.some(function (g) {
+      return String(g.id) === String(DISCORD_GUILD_ID);
+    });
+    isDiscordMember = !!inGuild;
+    // Simpan ke DB supaya konsisten
+    const username = localStorage.getItem('loginUser');
+    if (username) {
+      try {
+        await sb.from('rezzz-audio').update({ discord_member: isDiscordMember }).eq('username', username);
+      } catch (_) {}
+    }
+    return isDiscordMember;
+  } catch (e) {
+    console.warn('verifyDiscordMembership:', e);
+    return false;
+  }
+}
+
+function getEffectiveFreeLimit() {
+  const accountLimit = Number(activeUser && activeUser.daily_limit);
+  if (activeUser && activeUser.login_method === 'discord') {
+    return dbFlagEnabled(activeUser.discord_member) ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT;
+  }
+  if (activeUser && String(activeUser.plan || '').toLowerCase() === 'free' && accountLimit === REDEEM_FREE_LIMIT) return REDEEM_FREE_LIMIT;
+  if (accountLimit === DISCORD_BASE_LIMIT) return DISCORD_BASE_LIMIT;
+  if (accountLimit === DEFAULT_DAILY_LIMIT) return DEFAULT_DAILY_LIMIT;
+  // Event 5x > Discord-member 3x > normal 2x
+  if (isFreeEventActive()) return FREE_EVENT_LIMIT;
+  if (isDiscordMember) return FREE_DISCORD_LIMIT;
+  return FREE_LIMIT;
+}
+
+/** Jadwal promo toko mingguan (Minggu 00:00 + 3 hari) + force window */
+function getStorePromoWindow() {
+  const now = new Date();
+  // 1) Force window
+  if (STORE_PROMO_FORCE_START && !isNaN(STORE_PROMO_FORCE_START.getTime())) {
+    const fStart = new Date(STORE_PROMO_FORCE_START);
+    const fEnd = new Date(fStart.getTime() + STORE_PROMO_FORCE_DURATION_MS);
+    if (now >= fStart && now < fEnd) {
+      const next = new Date(fEnd);
+      next.setHours(0, 0, 0, 0);
+      const d = next.getDay();
+      const add = (STORE_PROMO_WEEKDAY - d + 7) % 7;
+      next.setDate(next.getDate() + (add === 0 ? 7 : add));
+      return { start: fStart, end: fEnd, next: next, active: true };
+    }
+  }
+  // 2) Jadwal mingguan: Minggu 00:00 lokal, 3 hari
+  const day = now.getDay();
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  const diff = (day - STORE_PROMO_WEEKDAY + 7) % 7;
+  start.setDate(start.getDate() - diff);
+  const end = new Date(start.getTime() + STORE_PROMO_DURATION_MS);
+  const active = now >= start && now < end;
+  let next = new Date(start);
+  if (now >= end) next.setDate(next.getDate() + 7);
+  if (STORE_PROMO_FORCE_START && !isNaN(STORE_PROMO_FORCE_START.getTime())) {
+    const fEnd = new Date(STORE_PROMO_FORCE_START.getTime() + STORE_PROMO_FORCE_DURATION_MS);
+    if (now >= fEnd && next < fEnd) {
+      next = new Date(fEnd);
+      next.setHours(0, 0, 0, 0);
+      const d = next.getDay();
+      const add = (STORE_PROMO_WEEKDAY - d + 7) % 7;
+      next.setDate(next.getDate() + (add === 0 ? 7 : add));
+    }
+  }
+  return { start: start, end: end, next: next, active: active };
+}
+function isStorePromoActive() {
+  return false; // promo dimatikan
+}
+function fmtRp(n) {
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+/** Promo/diskon dimatikan: semua harga normal (harga ada di HTML Toko). */
+function updateStorePromoUI() {}
+
+function fmtCountdown(ms) {
+  if (ms <= 0) return '00:00:00';
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+}
+function fmtEventDate(d) {
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+}
+function updateEventBanner() {
+  const banner = $('eventBanner');
+  if (!banner) return;
+  const win = getFreeEventWindow();
+  const ico = $('eventIco');
+  const title = $('eventTitle');
+  const sub = $('eventSub');
+  const cd = $('eventCountdown');
+  banner.style.display = 'block';
+  if (win.active) {
+    banner.classList.add('on');
+    if (ico) ico.textContent = '🎉';
+    if (title) title.textContent = 'EVENT 5× FREE';
+    if (sub) sub.textContent = 'Limit free naik jadi 5/hari · berakhir dalam';
+    if (cd) cd.textContent = fmtCountdown(win.end - Date.now());
+  } else {
+    banner.classList.remove('on');
+    if (ico) ico.textContent = '📅';
+    if (title) title.textContent = 'EVENT 5× FREE';
+    if (sub) sub.textContent = 'Event selanjutnya · 1× seminggu (Jumat)';
+    if (cd) cd.textContent = fmtEventDate(win.next);
+  }
+}
+
+function notifyOnce(key, msg, type, title) {
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const full = key + '_' + day;
+    if (sessionStorage.getItem(full)) return;
+    sessionStorage.setItem(full, '1');
+  } catch (_) {}
+  showPromoModal(title || 'Info', msg, type || 'info');
+}
+
+function showPromoModal(title, msg, type) {
+  const modal = $('promoModal');
+  if (!modal) { toast(msg, type, title); return; }
+  const icons = { ok: '✓', err: '⚠️', info: '🔥' };
+  if ($('promoIcon')) $('promoIcon').textContent = icons[type] || '🔥';
+  if ($('promoTitle')) $('promoTitle').textContent = title || 'Info';
+  if ($('promoMsg')) {
+    // dukung HTML rapi (jika msg mengandung tag), fallback ke baris baru
+    if (msg && /<[a-z][\s\S]*>/i.test(msg)) {
+      $('promoMsg').innerHTML = msg;
+    } else {
+      $('promoMsg').innerHTML = String(msg || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+    }
+  }
+  modal.classList.add('show');
+}
+
+function closePromo(goToko) {
+  const modal = $('promoModal');
+  if (modal) modal.classList.remove('show');
+  if (goToko) {
+    try { switchMainTab('toko'); } catch (_) {}
+    try {
+      const el = $('panelToko');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (_) {}
+  }
+}
+
+function maybeNotifyLimit(usedN, prem) {
+  if (!isLoggedIn) return;
+  usedN = Number(usedN) || 0;
+  if (!prem) {
+    const lim = getEffectiveFreeLimit();
+    const sisa = Math.max(0, lim - usedN);
+    if (sisa <= 0) {
+      notifyOnce('lim0', 'Limit free hari ini habis. Upgrade Premium biar tetap bisa konversi.', 'info', 'Limit habis');
+    } else if (sisa === 1) {
+      notifyOnce('lim1', 'Sisa 1x limit free hari ini. Upgrade Premium supaya tidak kehabisan.', 'info', 'Hampir habis');
+    }
+  } else if (premiumDailyLimit != null && premiumDailyLimit > 0) {
+    const sisa = Math.max(0, premiumDailyLimit - usedN);
+    if (sisa <= 0) {
+      notifyOnce('plim0', 'Limit premium hari ini habis. Besok reset, atau upgrade Pro untuk unlimited.', 'info', 'Limit habis');
+    } else if (sisa <= 3) {
+      notifyOnce('plim3', 'Sisa ' + sisa + 'x limit premium hari ini. Pertimbangkan upgrade Pro.', 'info', 'Hampir habis');
+    }
+  }
+}
+
+function maybeNotifyPremiumDays(sisaHari) {
+  if (!isLoggedIn || !isPremium) return;
+  sisaHari = Number(sisaHari);
+  if (isNaN(sisaHari)) return;
+  if (sisaHari <= 0) {
+    notifyOnce('prem0', 'Premium sudah habis. Beli / redeem lagi di Toko.', 'err', 'Premium habis');
+  } else if (sisaHari <= 2) {
+    notifyOnce('prem2', 'Premium sisa ' + sisaHari + ' hari. Perpanjang sekarang biar tidak putus.', 'info', 'Segera habis');
+  } else if (sisaHari <= 5) {
+    notifyOnce('prem5', 'Premium sisa ' + sisaHari + ' hari. Siapkan perpanjang di Toko.', 'info', 'Pengingat');
+  }
+}
+
+/** Premium biasa → ajak upgrade ke Pro (1x per hari) */
+function maybeNotifyUpgradePro() {
+  if (!isLoggedIn || !isPremium || isPro) return;
+  notifyOnce(
+    'uppro',
+    'Kamu Premium. Upgrade ke Pro: unlimited harian, 5 link sekaligus, fitur lebih lengkap. Cek Toko.',
+    'info',
+    'Upgrade ke Pro'
+  );
+}
+
+
+let discordBonusClaimInProgress = false;
+
+function updateDiscordJoinUI() {
+  const box = $('discordJoinBox');
+  if (!box) return;
+  const isDiscordLogin = !!(isLoggedIn && activeUser && activeUser.login_method === 'discord');
+  if (!isDiscordLogin) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  const status = $('discordJoinStatus');
+  const btn = $('discordJoinBtn');
+  const claimed = dbFlagEnabled(activeUser.discord_member);
+  if (claimed) {
+    if (status) status.innerHTML = '<b style="color:var(--ok)">Bonus Join Server aktif.</b> Total Daily Limit: <b>6 kali</b>.';
+    if (btn) {
+      btn.textContent = '✓ Member Discord (+3 Limit Aktif)';
+      btn.disabled = true;
+      btn.classList.remove('btn-g');
+      btn.classList.add('btn-s');
+      btn.style.background = 'var(--ok)';
+      btn.style.color = '#000';
+    }
+  } else if (discordBonusClaimInProgress) {
+    if (btn) {
+      btn.textContent = 'Memproses klaim...';
+      btn.disabled = true;
+    }
+  } else {
+    if (status) status.innerHTML = 'Limit dasar <b>3 kali</b>. Join server lalu klaim bonus satu kali untuk mendapat <b>+3 limit</b> (total 6 kali).';
+    if (btn) {
+      btn.textContent = 'Klaim +3 Limit';
+      btn.disabled = false;
+      btn.classList.remove('btn-s');
+      btn.classList.add('btn-g');
+      btn.style.background = '';
+      btn.style.color = '';
+    }
+  }
+}
+
+async function claimDiscordBonus() {
+  if (!isLoggedIn || !activeUser || activeUser.login_method !== 'discord') {
+    return toast('Login dengan Discord dulu untuk klaim bonus.', 'info', 'Join Server');
+  }
+  if (discordBonusClaimInProgress) return;
+  discordBonusClaimInProgress = true;
+  const username = activeUser.username;
+  const btn = $('discordJoinBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Memproses klaim...';
+  }
+  try {
+    const user = await checkDailyReset(username);
+    if (!user) throw new Error('Data akun tidak ditemukan.');
+    if (dbFlagEnabled(user.discord_member)) {
+      activeUser = { ...activeUser, discord_member: true, daily_limit: user.daily_limit };
+      isDiscordMember = true;
+      updateDiscordJoinUI();
+      await refreshLimit();
+      return toast('Bonus Discord sudah pernah diklaim.', 'info', 'Join Server');
+    }
+
+    const currentLimit = Number(user.daily_limit);
+    const baseLimit = currentLimit === DISCORD_BASE_LIMIT ? currentLimit : DISCORD_BASE_LIMIT;
+    const bonusLimit = baseLimit + DISCORD_JOIN_BONUS;
+    const { data: updatedRows, error } = await sb.from('rezzz-audio')
+      .update({ discord_member: true, daily_limit: bonusLimit })
+      .eq('username', username)
+      .eq('discord_member', false)
+      .select('username,discord_member,daily_limit,daily_count,last_reset');
+    if (error) throw error;
+
+    const updatedUser = Array.isArray(updatedRows) ? updatedRows[0] : updatedRows;
+    if (!updatedUser) {
+      const { data: latestRows, error: latestError } = await sb.from('rezzz-audio')
+        .select('username,discord_member,daily_limit,daily_count,last_reset')
+        .eq('username', username);
+      if (latestError) throw latestError;
+      const latestUser = pickUserRow(latestRows);
+      if (!latestUser || !dbFlagEnabled(latestUser.discord_member)) {
+        throw new Error('Klaim tidak tersimpan. Muat ulang halaman lalu coba lagi.');
+      }
+      activeUser = { ...activeUser, ...latestUser, login_method: 'discord' };
+    } else {
+      activeUser = { ...activeUser, ...updatedUser, login_method: 'discord' };
+    }
+    isDiscordMember = true;
+    await refreshLimit();
+    updateDiscordJoinUI();
+    toast('Bonus berhasil diklaim · total limit 6 kali.', 'ok', 'Join Server');
+  } catch (error) {
+    console.error('Gagal mengklaim bonus Discord:', error);
+    toast('Klaim bonus gagal: ' + error.message, 'err', 'Join Server');
+  } finally {
+    discordBonusClaimInProgress = false;
+    updateDiscordJoinUI();
+  }
+}
+
+function updateLimitUI(used, prem) {
+  const usedN = Number(used) || 0;
+  const lt = $('limitText'), pt = $('planText');
+  const hasUser = isLoggedIn && !!activeUser;
+  const plan = String(activeUser && activeUser.plan || '').toLowerCase();
+  const showPlan = hasUser && ['free', 'premium', 'pro'].includes(plan) && !!activeUser.premium_until;
+  const accountLimit = Number(activeUser && activeUser.daily_limit);
+  const isRedeemedFreePlan = showPlan && plan === 'free' && !prem && accountLimit === REDEEM_FREE_LIMIT;
+  let limLabel, planSub;
+  if (!hasUser) {
+    limLabel = '—';
+    planSub = 'Login diperlukan';
+  } else if (!prem) {
+    const lim = getEffectiveFreeLimit();
+    const sisa = Math.max(0, lim - usedN);
+    limLabel = sisa + ' / ' + lim;
+    planSub = isRedeemedFreePlan ? lim + ' / DAY · FREE PLAN'
+      : lim + ' / DAY' + (isFreeEventActive() ? ' · EVENT' : (isDiscordMember ? ' · DISCORD' : ''));
+  } else if (premiumDailyLimit != null && premiumDailyLimit > 0) {
+    const sisa = Math.max(0, premiumDailyLimit - usedN);
+    limLabel = sisa + ' / ' + premiumDailyLimit;
+    planSub = premiumDailyLimit + ' / DAY';
+  } else {
+    limLabel = 'Unlimited';
+    planSub = isPro ? 'PRO UNLIMITED' : 'UNLIMITED';
+  }
+  if (lt) { lt.className = 'r' + (hasUser && (prem || isFreeEventActive() || isDiscordMember || isRedeemedFreePlan) ? ' ok' : ''); lt.textContent = limLabel; }
+  if ($('planChipWrap')) $('planChipWrap').style.display = showPlan ? '' : 'none';
+  if ($('planStatusRow')) $('planStatusRow').style.display = showPlan ? '' : 'none';
+  if ($('statPlan')) $('statPlan').textContent = !showPlan ? '' : (plan === 'pro' ? 'PRO' : (plan === 'premium' ? 'PREMIUM' : 'FREE'));
+  if ($('statPlanSub')) $('statPlanSub').textContent = showPlan ? planSub : '';
+  if (pt) {
+    pt.className = 'r' + (showPlan ? ' ok' : '');
+    if (!showPlan) pt.textContent = '';
+    else if (plan === 'pro') pt.textContent = 'Pro';
+    else if (plan === 'premium') pt.textContent = 'Premium';
+    else if (plan === 'free') pt.textContent = 'Plan FREE';
+    else pt.textContent = '';
+  }
+  const u = localStorage.getItem('loginUser');
+  if ($('chipName')) $('chipName').textContent = u || 'Guest';
+  if ($('userAvatar')) {
+    const avatar = localStorage.getItem('discordAvatar');
+    if (avatar) {
+      $('userAvatar').innerHTML = '<img src="'+avatar+'" alt="">';
+    } else {
+      $('userAvatar').textContent = (u||'G').charAt(0).toUpperCase();
+    }
+  }
+  // Update link input UI for Pro (multi-line)
+  updateLinkInputUI();
+  updateEventBanner();
+  try { updateDiscordJoinUI(); } catch (_) {}
+  maybeNotifyLimit(usedN, prem);
+}
+
+const player = $('player');
+$('playBtn').addEventListener('click', async () => {
+  if (!player.src) return;
+  try {
+    if (player.paused) { await player.play(); $('playBtn').textContent = '⏸'; }
+    else { player.pause(); $('playBtn').textContent = '▶'; }
+  } catch(e) { toast(e.message||'Gagal putar','err','Preview'); }
+});
+player.addEventListener('timeupdate', () => {
+  if (!player.duration) return;
+  $('seekFill').style.width = ((player.currentTime/player.duration)*100) + '%';
+  $('seekBar').value = Math.round((player.currentTime/player.duration)*1000);
+  $('timeCur').textContent = fmtTime(player.currentTime);
+});
+player.addEventListener('loadedmetadata', () => { $('timeDur').textContent = fmtTime(player.duration); });
+player.addEventListener('ended', () => { $('playBtn').textContent = '▶'; });
+player.addEventListener('play', () => { $('playBtn').textContent = '⏸'; });
+player.addEventListener('pause', () => { $('playBtn').textContent = '▶'; });
+$('seekBar').addEventListener('input', () => {
+  if (!player.duration) return;
+  player.currentTime = ($('seekBar').value/1000) * player.duration;
+  $('seekFill').style.width = ($('seekBar').value/10) + '%';
+});
+
+async function autoLogin() {
+  const { data: authData, error: authError } = await sb.auth.getSession();
+  if (authError) {
+    console.warn('Gagal memeriksa sesi Discord sebelum auto-login:', authError.message);
+    return;
+  }
+  if (authData && authData.session) return;
+  const u = localStorage.getItem('loginUser'), p = localStorage.getItem('loginPass');
+  if (!u || !p) { lockEditor(); showLoggedUI(false); return; }
+  try {
+    const { data: rows, error } = await sb.from('rezzz-audio')
+      .select('username,password,is_admin,discord_member,device_id,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset')
+      .eq('username', u)
+      .eq('password', p.trim());
+    const data = pickUserRow(rows);
+    if (error || !data) { logout(true); return; }
+    if (data.is_admin !== true) {
+      logout(true);
+      toast('Akses ditolak: Login ini khusus Admin', 'err', 'Akses ditolak');
+      return;
+    }
+    let list = parseDeviceList(data.device_id);
+    const cur = effectiveDeviceId || deviceId;
+    if (!deviceListHas(list, cur) && !deviceListHas(list, deviceId)) {
+      if (list.length >= MAX_DEVICES) {
+        toast('Maks ' + MAX_DEVICES + ' perangkat. Login di sini mengeluarkan perangkat lama.','info','Device limit');
+      }
+    }
+    const added = addDeviceToList(list, cur);
+    await sb.from('rezzz-audio').update({ device_id: serializeDeviceList(added.list), fingerprint: effectiveFp }).eq('username', u);
+    setActiveUserFromRow(data, 'manual');
+    isLoggedIn = true;
+    cekAksesAdmin();
+    showLoggedUI(true);
+    unlockEditor();
+    await checkPremiumStatus();
+    await verifyDiscordMembership();
+    await refreshLimit();
+    try { updateDiscordJoinUI(); } catch (_) {}
+  } catch(e) { logout(true); }
+}
+
+function logout(silent) {
+  localStorage.removeItem('loginUser');
+  localStorage.removeItem('loginPass');
+  localStorage.removeItem('discordAvatar');
+  sb.auth.signOut().catch(()=>{});
+  setActiveUserFromRow(null);
+  isLoggedIn = false; isPremium = false; isPro = false; isPermanent = false; isDiscordMember = false; premiumDailyLimit = null;
+  cekAksesAdmin();
+  showLoggedUI(false);
+  updateDiscordJoinUI();
+  if ($('premiumStatus')) $('premiumStatus').style.display = 'none';
+  if ($('planChipWrap')) $('planChipWrap').style.display = 'none';
+  if ($('planStatusRow')) $('planStatusRow').style.display = 'none';
+  if ($('limitText')) $('limitText').textContent = '—';
+  if ($('planText')) $('planText').textContent = 'Login diperlukan';
+  if ($('statPlan')) $('statPlan').textContent = '—';
+  if ($('statPlanSub')) $('statPlanSub').textContent = 'Login diperlukan';
+  lockEditor();
+  updateLinkInputUI();
+  updateStoreVisibility(null);
+  if (!silent) toast('Kamu sudah keluar.','info','Logout');
+}
+
+async function loginWithDiscord() {
+  const { data, error } = await sb.auth.signInWithOAuth({
+    provider: 'discord',
+    options: {
+      redirectTo: 'https://www.rezzzaudio.cloud',
+      // guilds = cek apakah user join server Rezzz Studio (free limit 10)
+      scopes: 'identify email guilds'
+    }
+  });
+  if (error) toast(error.message, 'err', 'Discord Login');
+}
+
+async function handleDiscordSession() {
+  const { data: { session }, error: sessionError } = await sb.auth.getSession();
+  if (sessionError) {
+    console.error('Gagal memeriksa sesi Discord:', sessionError);
+    toast('Sesi Discord tidak dapat diperiksa. Coba muat ulang halaman.', 'err', 'Discord Login');
+    return false;
+  }
+  if (!session) return null;
+
+  const user = session.user;
+  const discordId = user.user_metadata?.provider_id || user.identities?.[0]?.id || user.id;
+  const username = user.user_metadata?.full_name || user.user_metadata?.name || user.user_metadata?.preferred_username || ('discord_' + String(discordId).slice(0,8));
+  const avatar = user.user_metadata?.avatar_url || null;
+
+  let { data: existing, error: lookupError } = await sb.from('rezzz-audio')
+    .select('username,is_admin,discord_id,discord_member,device_id,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset')
+    .eq('discord_id', discordId)
+    .maybeSingle();
+  if (lookupError) {
+    console.error('Gagal mencari akun Discord:', lookupError);
+    toast('Gagal memuat akun Discord: ' + lookupError.message, 'err', 'Discord Login');
+    return false;
+  }
+
+  if (!existing) {
+    const { data: byName, error: nameError } = await sb.from('rezzz-audio')
+      .select('username,is_admin,discord_id,discord_member,device_id,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset')
+      .eq('username', username)
+      .maybeSingle();
+    if (nameError) {
+      console.error('Gagal mencari username Discord:', nameError);
+      toast('Gagal memuat akun Discord: ' + nameError.message, 'err', 'Discord Login');
+      return false;
+    }
+    if (byName) {
+      const { error: linkError } = await sb.from('rezzz-audio').update({ discord_id: discordId }).eq('username', username);
+      if (linkError) {
+        console.error('Gagal menautkan akun Discord:', linkError);
+        toast('Gagal menautkan akun Discord: ' + linkError.message, 'err', 'Discord Login');
+        return false;
+      }
+      existing = { ...byName, discord_id: discordId };
+    } else {
+      const { error } = await sb.from('rezzz-audio').insert([{
+        username: username,
+        password: 'discord_' + Math.random().toString(36).slice(2, 12),
+        discord_id: discordId,
+        is_admin: false,
+        is_premium: false,
+        is_pro: false,
+        discord_member: false,
+        plan: null,
+        premium_until: null,
+        daily_limit: DISCORD_BASE_LIMIT,
+        daily_count: 0,
+        last_reset: new Date().toISOString(),
+        device_id: serializeDeviceList([effectiveDeviceId || deviceId]),
+        fingerprint: effectiveFp
+      }]);
+      if (error) {
+        console.error(error);
+        toast('Gagal membuat akun Discord: ' + error.message, 'err');
+        return false;
+      }
+      const { data: createdUser, error: readError } = await sb.from('rezzz-audio')
+        .select('username,is_admin,discord_id,discord_member,device_id,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset')
+        .eq('username', username)
+        .maybeSingle();
+      if (readError || !createdUser) {
+        console.error(readError || new Error('Data akun Discord tidak ditemukan setelah dibuat.'));
+        toast('Akun Discord dibuat, tetapi data akun tidak dapat dimuat. Coba login ulang.', 'err');
+        return false;
+      }
+      existing = createdUser;
+    }
+  }
+
+  const savedLimit = Number(existing.daily_limit);
+  const memberClaimed = dbFlagEnabled(existing.discord_member);
+  const defaultDiscordLimit = memberClaimed ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT;
+  const existingPlan = String(existing.plan || '').toLowerCase();
+  const existingUntil = existing.premium_until ? new Date(existing.premium_until) : null;
+  const activeUntil = !existingUntil || (!isNaN(existingUntil.getTime()) && existingUntil > new Date());
+  const hasRedeemedFree = existingPlan === 'free' && activeUntil;
+  const hasPaidPlan = (dbFlagEnabled(existing.is_premium) || dbFlagEnabled(existing.is_pro)) && activeUntil;
+  if (!hasRedeemedFree && !hasPaidPlan) {
+    const resetAt = new Date().toISOString();
+    const defaults = {
+      daily_limit: defaultDiscordLimit,
+      discord_member: memberClaimed,
+      plan: null,
+      premium_until: null,
+      is_premium: false,
+      is_pro: false
+    };
+    if (!Number.isInteger(savedLimit) || savedLimit !== defaultDiscordLimit) {
+      defaults.daily_count = 0;
+      defaults.last_reset = resetAt;
+    }
+    if (!Number.isInteger(savedLimit) || savedLimit <= 0) defaults.is_admin = false;
+    const { error: trialError } = await sb.from('rezzz-audio')
+      .update(defaults)
+      .eq('username', existing.username);
+    if (trialError) {
+      console.error('Gagal mengatur kuota default Discord:', trialError);
+      toast('Gagal mengatur kuota Discord: ' + trialError.message, 'err', 'Discord Login');
+      return false;
+    }
+    existing = { ...existing, ...defaults };
+  } else if (hasPaidPlan && !existingPlan) {
+    const plan = dbFlagEnabled(existing.is_pro) ? 'pro' : 'premium';
+    const { error: planError } = await sb.from('rezzz-audio')
+      .update({ plan })
+      .eq('username', existing.username);
+    if (planError) {
+      console.error('Gagal memulihkan label paket Discord:', planError);
+      toast('Gagal memuat paket Discord: ' + planError.message, 'err', 'Discord Login');
+      return false;
+    }
+    existing = { ...existing, plan };
+  }
+  if (hasRedeemedFree && memberClaimed && savedLimit !== DEFAULT_DAILY_LIMIT) {
+    const { error: bonusLimitError } = await sb.from('rezzz-audio')
+      .update({ daily_limit: DEFAULT_DAILY_LIMIT })
+      .eq('username', existing.username);
+    if (bonusLimitError) {
+      console.error('Gagal memulihkan limit bonus Discord:', bonusLimitError);
+      toast('Gagal memuat bonus Discord: ' + bonusLimitError.message, 'err', 'Discord Login');
+      return false;
+    }
+    existing = { ...existing, daily_limit: DEFAULT_DAILY_LIMIT };
+  }
+  if (!memberClaimed && existing.discord_member !== false) {
+    const { error: memberError } = await sb.from('rezzz-audio')
+      .update({ discord_member: false })
+      .eq('username', existing.username);
+    if (memberError) {
+      console.error('Gagal menginisialisasi bonus Discord:', memberError);
+      toast('Gagal menyiapkan bonus Discord: ' + memberError.message, 'err', 'Discord Login');
+      return false;
+    }
+    existing = { ...existing, discord_member: false };
+  }
+
+  // Update device list (max 3)
+  try {
+    const { data: full } = await sb.from('rezzz-audio').select('device_id').eq('username', existing.username).maybeSingle();
+    const list = parseDeviceList(full && full.device_id);
+    const added = addDeviceToList(list, effectiveDeviceId || deviceId);
+    await sb.from('rezzz-audio').update({ device_id: serializeDeviceList(added.list), fingerprint: effectiveFp }).eq('username', existing.username);
+  } catch (_) {}
+
+  localStorage.setItem('loginUser', existing.username);
+  localStorage.removeItem('loginPass');
+  if (avatar) localStorage.setItem('discordAvatar', avatar);
+
+  setActiveUserFromRow(existing, 'discord');
+  isLoggedIn = true;
+  cekAksesAdmin();
+  showLoggedUI(true);
+  unlockEditor();
+  await checkPremiumStatus();
+  await verifyDiscordMembership();
+  await refreshLimit();
+  toast('Login Discord berhasil · kuota ' + (isDiscordMember ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT) + '/hari', 'ok');
+  updateDiscordJoinUI();
+  return true;
+}
+
+async function initializeLoginSession() {
+  try {
+    const discordResult = await handleDiscordSession();
+    if (discordResult === null) await autoLogin();
+    await checkDailyReset(activeUser);
+  } catch (error) {
+    console.error('Gagal memuat sesi login:', error);
+    toast('Gagal memuat sesi login. Silakan coba muat ulang halaman.', 'err', 'Login');
+  }
+}
+
+/** Premium semua paket: unlimited. Free uses FREE_LIMIT; events use FREE_EVENT_LIMIT. */
+function resolvePremiumDailyLimit(data, isProFlag, untilDate) {
+  // Semua premium (termasuk paket harian) = unlimited konversi
+  return null;
+}
+
+async function checkPremiumStatus() {
+  const username = localStorage.getItem('loginUser');
+  if (!username) { isPremium = false; isPro = false; isPermanent = false; premiumDailyLimit = null; return false; }
+  try {
+    const { data: rows } = await sb.from('rezzz-audio').select('*').eq('username', username);
+    let data = pickUserRow(rows);
+    if (!data) { isPremium = false; isPro = false; isPermanent = false; premiumDailyLimit = null; return false; }
+    if (!data.plan && dbFlagEnabled(data.is_premium)) {
+      const recoveredPlan = dbFlagEnabled(data.is_pro) ? 'pro' : 'premium';
+      const { error: planError } = await sb.from('rezzz-audio')
+        .update({ plan: recoveredPlan })
+        .eq('username', username);
+      if (planError) {
+        console.error('Gagal memulihkan jenis paket:', planError);
+        toast('Gagal memuat jenis paket: ' + planError.message, 'err', 'Paket');
+        return false;
+      }
+      data = { ...data, plan: recoveredPlan };
+    }
+    const loginMethod = activeUser && activeUser.username === username ? activeUser.login_method : 'manual';
+    setActiveUserFromRow(data, loginMethod);
+    {
+      const list = parseDeviceList(data.device_id);
+      const cur = effectiveDeviceId || deviceId;
+      if (list.length && !deviceListHas(list, cur) && !deviceListHas(list, deviceId)) {
+        // Device belum terdaftar di akun → izinkan jika masih ada slot, atau force update lewat login
+        if (list.length >= MAX_DEVICES) {
+          toast('Maks ' + MAX_DEVICES + ' perangkat. Silakan login ulang di perangkat ini.','err','Device limit');
+          logout(true); return false;
+        }
+      }
+    }
+    const now = new Date();
+    const flag = dbFlagEnabled(data.is_premium);
+    isPro = dbFlagEnabled(data.is_pro);
+    let until = data.premium_until ? new Date(data.premium_until) : null;
+    if (until && isNaN(until.getTime())) until = null;
+    isPermanent = !!flag && (!until || until.getFullYear() >= 2090);
+    const el = $('premiumStatus');
+    if (flag && until && until > now) {
+      isPremium = true;
+      premiumDailyLimit = resolvePremiumDailyLimit(data, isPro, until);
+      const sisa = Math.ceil((until-now)/86400000);
+      if (el && data.plan && data.premium_until) {
+        el.style.display='block'; el.className='status ok';
+        const limNote = premiumDailyLimit != null ? (' · '+premiumDailyLimit+'/hari') : '';
+        if (isPro) {
+          const trial = sisa <= 1;
+          el.innerHTML = (trial ? '⚡ Trial Pro (1 Hari)' : '💎 Premium Pro') + ' · sisa '+Math.max(sisa,1)+' hari · 5 link · '+until.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+        } else {
+          el.innerHTML='💎 Premium · sisa '+Math.max(sisa,1)+' hari'+limNote+' · '+until.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+        }
+      } else if (el) el.style.display = 'none';
+      updateStoreVisibility(sisa);
+      maybeNotifyPremiumDays(sisa);
+      maybeNotifyUpgradePro();
+      await refreshLimit(); return true;
+    }
+    if (flag && until && until <= now) {
+      await sb.from('rezzz-audio').update({ is_premium:false, is_pro:false, premium_daily_limit: null }).eq('username', username);
+      isPremium = false; isPro = false; isPermanent = false; premiumDailyLimit = null;
+      if (activeUser && activeUser.username === username) {
+        activeUser = { ...activeUser, is_premium: false, is_pro: false };
+      }
+      if (el && data.plan && data.premium_until) {
+        el.style.display='block'; el.className='status bad';
+        el.innerText = 'Premium habis · redeem lagi';
+      } else if (el) el.style.display = 'none';
+      updateStoreVisibility(null);
+      maybeNotifyPremiumDays(0);
+      await refreshLimit(); return false;
+    }
+    if (flag && !until) {
+      // Premium tanpa tanggal (permanen / pro) → unlimited
+      isPremium = true;
+      premiumDailyLimit = null;
+      if (el) el.style.display = 'none';
+      updateStoreVisibility(99999);
+      maybeNotifyUpgradePro();
+      await refreshLimit(); return true;
+    }
+
+    isPremium = false; isPro = false; isPermanent = false; premiumDailyLimit = null;
+    if (String(data.plan || '').toLowerCase() === 'free') {
+      const freeUntil = data.premium_until ? new Date(data.premium_until) : null;
+      if (freeUntil && !isNaN(freeUntil.getTime()) && freeUntil <= now) {
+        const resetAt = new Date().toISOString();
+        const { error: freeExpiryError } = await sb.from('rezzz-audio').update({
+          daily_limit: dbFlagEnabled(data.discord_member) ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT,
+          daily_count: 0,
+          last_reset: resetAt,
+          plan: null,
+          premium_until: null
+        }).eq('username', username);
+        if (freeExpiryError) {
+          toast('Gagal mengakhiri paket FREE: ' + freeExpiryError.message, 'err', 'Paket FREE');
+          return false;
+        }
+        setActiveUserFromRow({
+          ...data,
+          daily_limit: dbFlagEnabled(data.discord_member) ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT,
+          daily_count: 0,
+          last_reset: resetAt,
+          plan: null,
+          premium_until: null
+        }, loginMethod);
+        if (el) el.style.display = 'none';
+        updateStoreVisibility(null);
+        await refreshLimit();
+        return false;
+      }
+      if (el && data.premium_until) {
+        el.style.display = 'block';
+        el.className = 'status ok';
+        el.innerText = 'Plan FREE' +
+          (freeUntil && !isNaN(freeUntil.getTime())
+            ? ' · sampai ' + freeUntil.toLocaleString('id-ID')
+            : '');
+      } else if (el) {
+        el.style.display = 'none';
+      }
+    } else if (el) {
+      el.style.display = 'none';
+    }
+    updateStoreVisibility(null);
+    await refreshLimit(); return false;
+  } catch(e) {
+    isPremium = false; isPro = false; isPermanent = false; premiumDailyLimit = null;
+    updateStoreVisibility(null);
+    console.warn('Gagal memeriksa status paket:', e);
+    return false;
+  }
+}
+
+function getDailyResetPoint(now) {
+  const current = now ? new Date(now) : new Date();
+  const resetPoint = new Date(current);
+  resetPoint.setHours(12, 0, 0, 0);
+  if (current < resetPoint) resetPoint.setDate(resetPoint.getDate() - 1);
+  return resetPoint;
+}
+
+function parseLastReset(value) {
+  if (!value) return null;
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  const parsed = dateOnly
+    ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+    : new Date(value);
+  return isNaN(parsed.getTime()) ? null : parsed;
+}
+
+function isInCurrentDailyWindow(user, now) {
+  const lastReset = parseLastReset(user && user.last_reset);
+  return !!lastReset && lastReset >= getDailyResetPoint(now || new Date());
+}
+
+async function checkDailyReset(user) {
+  const username = typeof user === 'string' ? user : user && user.username;
+  if (!username) return null;
+
+  const now = new Date();
+  const resetPoint = getDailyResetPoint(now);
+
+  const { data: rows, error } = await sb.from('rezzz-audio')
+    .select('username,daily_count,last_reset,daily_limit,is_premium,is_pro,plan,premium_until,discord_member')
+    .eq('username', username);
+  if (error) throw error;
+  const currentUser = pickUserRow(rows);
+  if (!currentUser) return null;
+
+  const hasPaidFlag = dbFlagEnabled(currentUser.is_premium) || dbFlagEnabled(currentUser.is_pro);
+  const paidUntil = currentUser.premium_until ? new Date(currentUser.premium_until) : null;
+  const paidActive = hasPaidFlag &&
+    (!paidUntil || isNaN(paidUntil.getTime()) || paidUntil > now);
+  const lastReset = parseLastReset(currentUser.last_reset);
+  const resetDue = !lastReset || lastReset < resetPoint;
+  if (paidActive || !resetDue) return currentUser;
+
+  const resetData = {
+    daily_count: 0,
+    daily_limit: dbFlagEnabled(currentUser.discord_member) ? DEFAULT_DAILY_LIMIT : DISCORD_BASE_LIMIT,
+    last_reset: now.toISOString()
+  };
+  const { error: resetError } = await sb.from('rezzz-audio')
+    .update(resetData)
+    .eq('username', username);
+  if (resetError) throw resetError;
+
+  const updatedUser = { ...currentUser, ...resetData };
+  if (activeUser && activeUser.username === username) {
+    activeUser = { ...activeUser, ...resetData };
+    updateLimitUI(0, false);
+  }
+  return updatedUser;
+}
+
+async function refreshLimit() {
+  const username = localStorage.getItem('loginUser');
+  if (!username || !isLoggedIn) { updateLimitUI(0,false); return; }
+  try {
+    const data = await checkDailyReset(username);
+    if (!data) { updateLimitUI(0,false); return; }
+    if (activeUser && activeUser.username === username) {
+      activeUser = {
+        ...activeUser,
+        daily_limit: data.daily_limit,
+        discord_member: dbFlagEnabled(data.discord_member),
+        is_premium: data.is_premium,
+        is_pro: data.is_pro,
+        plan: data.plan || null,
+        premium_until: data.premium_until || null
+      };
+    }
+    let used = data.daily_count || 0;
+    const flag = data.is_premium===true||data.is_premium==='true'||data.is_premium===1||data.is_premium==='1';
+    let prem = false;
+    let until = null;
+    if (flag) {
+      if (data.premium_until) {
+        until = new Date(data.premium_until);
+        prem = !isNaN(until.getTime()) ? until > new Date() : true;
+        if (isNaN(until.getTime())) until = null;
+      } else prem = true;
+    }
+    const proFlag = data.is_pro===true||data.is_pro==='true'||data.is_pro===1||data.is_pro==='1'
+      || String(data.is_pro).toLowerCase()==='true';
+    if (prem) {
+      premiumDailyLimit = resolvePremiumDailyLimit(data, proFlag || isPro, until);
+    } else {
+      premiumDailyLimit = null;
+    }
+    updateLimitUI(used, prem || isPremium);
+  } catch(error) {
+    console.error('Gagal memeriksa reset kuota harian:', error);
+    toast('Gagal memperbarui kuota harian: ' + error.message, 'err', 'Limit');
+    updateLimitUI(0, isPremium);
+  }
+}
+
+function fmtCount(n) {
+  n = Number(n) || 0;
+  if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 10000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+  return String(n);
+}
+async function updateTotalUsers() {
+  try {
+    const { count, error } = await sb.from('rezzz-audio').select('*', { count: 'exact', head: true });
+    if ($('statUsers')) $('statUsers').textContent = error ? '—' : fmtCount(count || 0);
+  } catch (_) {
+    if ($('statUsers')) $('statUsers').textContent = '—';
+  }
+}
+async function updatePremiumCount() {
+  try {
+    const { data: rows, error } = await sb.from('rezzz-audio').select('is_premium,premium_until,is_pro');
+    let count = 0;
+    if (!error && rows) {
+      const now = Date.now();
+      count = rows.filter(function(r) {
+        const flag = r.is_premium===true||r.is_premium==='true'||r.is_premium===1||r.is_premium==='1'
+          || r.is_pro===true||r.is_pro==='true'||r.is_pro===1;
+        if (!flag) return false;
+        if (!r.premium_until) return true;
+        const t = new Date(r.premium_until).getTime();
+        return !isNaN(t) && t > now;
+      }).length;
+    }
+    if ($('statPremium')) $('statPremium').textContent = fmtCount(count);
+  } catch (_) {
+    if ($('statPremium')) $('statPremium').textContent = '—';
+  }
+}
+
+/** Online via heartbeat tabel rezzz_online (lebih stabil dari Presence) */
+let _onlineTimer = null;
+const ONLINE_WINDOW_MS = 2 * 60 * 1000; // dianggap online jika last_seen < 2 menit
+const ONLINE_BEAT_MS = 25 * 1000;       // kirim heartbeat tiap 25 detik
+
+function updateOnlineUI(n) {
+  if ($('statOnline')) $('statOnline').textContent = fmtCount(Math.max(0, Number(n) || 0));
+}
+
+async function beatOnline() {
+  try {
+    const did = String(effectiveDeviceId || deviceId || ('g_' + Math.random().toString(36).slice(2))).slice(0, 64);
+    const username = localStorage.getItem('loginUser') || 'guest';
+    const plan = (typeof isPro !== 'undefined' && isPro) ? 'pro'
+      : ((typeof isPremium !== 'undefined' && isPremium) ? 'prem' : 'free');
+    const nowIso = new Date().toISOString();
+    // Upsert heartbeat
+    const { error } = await sb.from('rezzz_online').upsert({
+      device_id: did,
+      username: username,
+      plan: plan,
+      last_seen: nowIso
+    }, { onConflict: 'device_id' });
+    if (error) {
+      console.warn('online beat:', error.message || error);
+    }
+  } catch (e) {
+    console.warn('online beat err:', e);
+  }
+}
+
+async function refreshOnlineCount() {
+  try {
+    const since = new Date(Date.now() - ONLINE_WINDOW_MS).toISOString();
+    const { count, error } = await sb.from('rezzz_online')
+      .select('*', { count: 'exact', head: true })
+      .gte('last_seen', since);
+    if (error) throw error;
+    updateOnlineUI(count || 0);
+  } catch (e) {
+    console.warn('online count:', e);
+    // fallback: coba tanpa head count
+    try {
+      const since = new Date(Date.now() - ONLINE_WINDOW_MS).toISOString();
+      const { data } = await sb.from('rezzz_online').select('device_id').gte('last_seen', since);
+      updateOnlineUI((data && data.length) || 0);
+    } catch (_) {
+      if ($('statOnline')) $('statOnline').textContent = '—';
+    }
+  }
+}
+
+function startOnlinePresence() {
+  try {
+    if (_onlineTimer) return;
+    // beat + count segera
+    beatOnline().then(function() { return refreshOnlineCount(); });
+    _onlineTimer = setInterval(function() {
+      beatOnline().then(function() { return refreshOnlineCount(); });
+    }, ONLINE_BEAT_MS);
+    // cleanup kasar saat tab ditutup (best-effort)
+    try {
+      window.addEventListener('beforeunload', function() {
+        try {
+          const did = String(effectiveDeviceId || deviceId || '').slice(0, 64);
+          if (!did || !navigator.sendBeacon) return;
+          // tidak selalu bisa hapus via beacon ke Supabase; biarkan expire 2 menit
+        } catch (_) {}
+      });
+    } catch (_) {}
+  } catch (e) {
+    console.warn('online start:', e);
+    if ($('statOnline')) $('statOnline').textContent = '—';
+  }
+}
+
+/** Total musik berhasil dikompres (semua user) — tabel rezzz_stats id=1 */
+async function updateTotalMusic() {
+  // Hanya pakai rezzz_stats (kumulatif). JANGAN fallback ke rezzz_history
+  // karena history di-cleanup 12 jam → angka kelihatan "reset".
+  try {
+    const { data, error } = await sb.from('rezzz_stats').select('total_music').eq('id', 1).maybeSingle();
+    if (!error && data && data.total_music != null) {
+      const n = Number(data.total_music) || 0;
+      if ($('statMusic')) $('statMusic').textContent = fmtCount(n);
+      try { window.__rezzTotalMusic = n; } catch (_) {}
+      return;
+    }
+    // Row belum ada: jangan tulis 0 (bisa timpa data admin). Tampilkan cache / —
+    if ($('statMusic')) {
+      const cached = typeof window.__rezzTotalMusic === 'number' ? window.__rezzTotalMusic : null;
+      $('statMusic').textContent = cached != null ? fmtCount(cached) : '—';
+    }
+  } catch (_) {
+    if ($('statMusic')) {
+      const cached = typeof window.__rezzTotalMusic === 'number' ? window.__rezzTotalMusic : null;
+      $('statMusic').textContent = cached != null ? fmtCount(cached) : '—';
+    }
+  }
+}
+async function bumpTotalMusic(n) {
+  n = Math.max(1, Number(n) || 1);
+  try {
+    // Baca dulu total yang ada — JANGAN upsert 0 kalau row gagal dibaca
+    const { data, error: readErr } = await sb.from('rezzz_stats').select('total_music').eq('id', 1).maybeSingle();
+    let cur = null;
+    if (!readErr && data && data.total_music != null) {
+      cur = Number(data.total_music) || 0;
+    } else if (typeof window.__rezzTotalMusic === 'number') {
+      // Pakai cache UI kalau DB sempat gagal (hindari reset ke 0)
+      cur = window.__rezzTotalMusic;
+    }
+    if (cur == null) {
+      // Belum ada angka valid — jangan create row dengan n (bisa rusak total ribuan di DB)
+      // Coba refresh; admin harus pastikan row id=1 sudah ada di Supabase
+      console.warn('bumpTotalMusic: total_music belum terbaca, skip write');
+      await updateTotalMusic();
+      return;
+    }
+    const next = cur + n;
+    // Update by id (bukan upsert buta) supaya tidak overwrite kolom lain
+    let writeErr = null;
+    {
+      const { error } = await sb.from('rezzz_stats').update({ total_music: next }).eq('id', 1);
+      writeErr = error;
+    }
+    if (writeErr) {
+      // Fallback upsert hanya jika row memang belum ada
+      const { error: upErr } = await sb.from('rezzz_stats').upsert({ id: 1, total_music: next });
+      if (upErr) {
+        console.warn('bumpTotalMusic write failed:', upErr.message || upErr);
+        await updateTotalMusic();
+        return;
+      }
+    }
+    try { window.__rezzTotalMusic = next; } catch (_) {}
+    if ($('statMusic')) $('statMusic').textContent = fmtCount(next);
+  } catch (e) {
+    console.warn('bumpTotalMusic error:', e);
+    await updateTotalMusic();
+  }
+}
+function lockEditor() {
+  $('editorArea').classList.add('locked');
+  if ($('limitText')) $('limitText').textContent = isLoggedIn ? '—/'+getEffectiveFreeLimit() : '—';
+}
+function unlockEditor() {
+  $('editorArea').classList.remove('locked');
+  try { updateModeLocks(); } catch (_) {}
+  try { updateDiscordJoinUI(); } catch (_) {}
+  refreshLimit();
+}
+
+function openModal(mode) {
+  modalMode = mode;
+  $('modalTitle').innerText = mode==='daftar'?'Daftar':'Login';
+  $('modalSubmit').innerText = mode==='daftar'?'Daftar':'Login';
+  $('modalUsername').value = ''; $('modalPassword').value = '';
+  $('rememberRow').style.display = mode==='login'?'flex':'none';
+  $('modalOverlay').classList.add('show');
+}
+function closeModal() { $('modalOverlay').classList.remove('show'); }
+
+async function submitModal() {
+  const username = $('modalUsername').value.trim();
+  const password = $('modalPassword').value.trim();
+  if (!username||!password) return toast('Username dan password wajib.','err','Form');
+  if (password.length<3) return toast('Password minimal 3 karakter.','err','Password');
+  if (modalMode==='daftar') {
+    const { data: exist } = await sb.from('rezzz-audio').select('username').eq('username',username).limit(1).maybeSingle();
+    if (exist) return toast('Username sudah dipakai.','err','Gagal');
+    // Anti multi-akun: cek fingerprint (browser) — device_id sekarang bisa multi (JSON)
+    const fpsToCheck = [...new Set([effectiveFp, fingerprint].filter(Boolean))];
+    for (const fp of fpsToCheck) {
+      const { data: usedFp } = await sb.from('rezzz-audio').select('username').eq('fingerprint', fp).limit(1).maybeSingle();
+      if (usedFp) return toast('Perangkat ini sudah punya akun. Login saja.','err','1 device 1 akun');
+    }
+    const { error } = await sb.from('rezzz-audio').insert([{
+      username, password,
+      is_admin: false,
+      is_premium: false,
+      is_pro: false,
+      plan: null,
+      premium_until: null,
+      daily_limit: DEFAULT_DAILY_LIMIT,
+      daily_count: 0,
+      last_reset: new Date().toISOString(),
+      device_id: serializeDeviceList([effectiveDeviceId || deviceId]),
+      fingerprint: effectiveFp
+    }]);
+    if (error) toast(error.message,'err','Gagal');
+    else { toast('Silakan login.','ok','Akun dibuat'); closeModal(); updateTotalUsers(); }
+  } else {
+    const { data: rows, error } = await sb.from('rezzz-audio')
+      .select('username,password,is_admin,discord_member,device_id,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset')
+      .eq('username',username);
+    if (error) return toast(error.message,'err','Error');
+    if (!rows||!rows.length) return toast('Username tidak ditemukan.','err','Login');
+    const matched = rows.filter(r => r.password===password);
+    if (!matched.length) return toast('Password salah.','err','Login');
+    const data = pickUserRow(matched);
+    if (data.is_admin !== true) {
+      return toast('Akses ditolak: Login ini khusus Admin', 'err', 'Akses ditolak');
+    }
+    let list = parseDeviceList(data.device_id);
+    const cur = effectiveDeviceId || deviceId;
+    if (!deviceListHas(list, cur) && !deviceListHas(list, deviceId)) {
+      if (list.length >= MAX_DEVICES) {
+        if (!confirm('Akun sudah dipakai di ' + MAX_DEVICES + ' perangkat.\nLogin di sini akan mengeluarkan perangkat paling lama.\nLanjutkan?')) return;
+      } else {
+        // masih ada slot, no confirm needed
+      }
+    }
+    const added = addDeviceToList(list, cur);
+    await sb.from('rezzz-audio').update({ device_id: serializeDeviceList(added.list), fingerprint: effectiveFp }).eq('username',username);
+    setActiveUserFromRow(data, 'manual');
+    localStorage.setItem('loginUser',username);
+    if ($('rememberMe').checked) localStorage.setItem('loginPass',password);
+    else localStorage.removeItem('loginPass');
+    isLoggedIn = true;
+    cekAksesAdmin();
+    showLoggedUI(true);
+    unlockEditor();
+    await checkPremiumStatus();
+    toast(added.kicked ? ('Login OK · perangkat lama diganti (max ' + MAX_DEVICES + ')') : 'Selamat datang.','ok','Login berhasil');
+    closeModal();
+  }
+}
+
+function redeem() {
+  const username = localStorage.getItem('loginUser');
+  if (!username) return toast('Login dulu.','info','Perlu login');
+  $('redeemCode').value = '';
+  $('redeemModal').classList.add('show');
+  setTimeout(() => $('redeemCode').focus(), 150);
+}
+function closeRedeem() {
+  $('redeemModal').classList.remove('show');
+}
+async function submitRedeem() {
+  const username = localStorage.getItem('loginUser');
+  if (!username) return toast('Login dulu.','info','Perlu login');
+  const kode = ($('redeemCode').value || '').trim().toUpperCase();
+  if (!kode) return toast('Masukkan kode dulu.','err','Kode');
+
+  const btn = $('redeemSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Memproses...';
+
+  try {
+    const { data, error } = await sb.from('redeem_codes').select('*').eq('code', kode);
+    if (error) return toast(error.message, 'err', 'Error');
+    if (!data || !data.length) return toast('Kode tidak ditemukan.', 'err', 'Kode');
+    const kd = data[0];
+    const multi = kd.multi_use === true || kd.multi_use === 'true' || kd.multi_use === 1;
+    if (multi) {
+      if (kd.expires_at && new Date(kd.expires_at) < new Date()) {
+        return toast('Kode sudah kedaluwarsa.', 'err', 'Kode');
+      }
+      if (kd.max_uses && (kd.use_count || 0) >= kd.max_uses) {
+        return toast('Kuota kode sudah habis.', 'err', 'Kode');
+      }
+    } else if (kd.used === true || kd.used === 'true' || kd.used === 1 || kd.used === '1') {
+      return toast('Kode sudah dipakai.', 'err', 'Kode');
+    }
+    const hari = Number(kd.days) || 3;
+    if (String(kd.plan || '').toLowerCase() === 'free') {
+      const { data: userRows, error: userError } = await sb.from('rezzz-audio')
+        .select('is_premium,is_pro,plan,premium_until,discord_member')
+        .eq('username', username);
+      if (userError) return toast(userError.message, 'err', 'Error');
+      const user = pickUserRow(userRows);
+      if (!user) return toast('Data akun tidak ditemukan.', 'err', 'Redeem');
+      const now = new Date();
+      const paidUntil = user.premium_until ? new Date(user.premium_until) : null;
+      const activePaidPlan = (dbFlagEnabled(user.is_premium) || dbFlagEnabled(user.is_pro)) &&
+        (!paidUntil || isNaN(paidUntil.getTime()) || paidUntil > now);
+      if (activePaidPlan) {
+        return toast('Kode FREE tidak dapat menggantikan paket Premium/Pro yang masih aktif.', 'err', 'Kode FREE');
+      }
+
+      if (multi) {
+        const { error: claimError } = await sb.from('redeem_claims').insert([{ code: kode, username: username }]);
+        if (claimError) return toast('Kamu sudah pernah pakai kode ini.', 'err', 'Kode');
+      }
+
+      let freeUntil = null;
+      if (hari < 36500) {
+        freeUntil = new Date(now);
+        freeUntil.setDate(freeUntil.getDate() + hari);
+      }
+      const { error: freePlanError } = await sb.from('rezzz-audio').update({
+        is_premium: false,
+        is_pro: false,
+        plan: 'free',
+        daily_limit: dbFlagEnabled(user.discord_member) ? DEFAULT_DAILY_LIMIT : REDEEM_FREE_LIMIT,
+        daily_count: 0,
+        last_reset: now.toISOString(),
+        premium_until: freeUntil ? freeUntil.toISOString() : null
+      }).eq('username', username);
+      if (freePlanError) return toast(freePlanError.message, 'err', 'Paket FREE');
+
+      if (multi) await sb.from('redeem_codes').update({ use_count: (kd.use_count || 0) + 1 }).eq('code', kode);
+      else await sb.from('redeem_codes').update({ used: true }).eq('code', kode);
+      await checkPremiumStatus();
+      closeRedeem();
+      toast('Paket FREE aktif · 3 konversi per hari' +
+        (freeUntil ? ' · sampai ' + freeUntil.toLocaleDateString('id-ID') : ' · tanpa kedaluwarsa'),
+        'ok', 'Plan FREE');
+      return;
+    }
+
+    // Pro permanen: is_pro di kode / nama PRO / days >= 36500
+    // 1 hari: Trial Pro (pancing) → is_pro true biar bisa 5 link
+    const declaredPlan = String(kd.plan || '').toLowerCase();
+    const codePro = declaredPlan
+      ? declaredPlan === 'pro'
+      : (kd.is_pro===true||kd.is_pro==='true'||kd.is_pro===1||kd.is_pro==='1'
+        || String(kd.is_pro).toLowerCase()==='true'
+        || hari === 1
+        || (kode && kode.indexOf('PRO') !== -1));
+    const isTrialPro = codePro && hari === 1;
+    // Permanen (non-Pro): days >= 36500 → selamanya, 1 link. Pro: is_pro / kode berisi PRO → 5 link.
+    const isPermCode = hari >= 36500;
+    // Premium semua paket: unlimited (tanpa batas harian)
+    let dailyLim = null;
+    const { data: userRows } = await sb.from('rezzz-audio').select('plan,premium_until,is_premium,is_pro').eq('username', username);
+    const ur = pickUserRow(userRows);
+    const now = new Date();
+    let base = now;
+    if (ur && ur.premium_until) {
+      const prev = new Date(ur.premium_until);
+      if (!isNaN(prev.getTime()) && prev > now) base = prev;
+    }
+    let until;
+    if ((codePro && !isTrialPro) || isPermCode) {
+      until = new Date('2099-12-31T23:59:59+00:00');
+    } else {
+      until = new Date(base);
+      until.setDate(until.getDate() + hari);
+    }
+    // Jangan turunkan Pro aktif jadi non-Pro saat redeem kode lain
+    const wasPro = !!(ur && (ur.is_pro===true||ur.is_pro==='true'||ur.is_pro===1||ur.is_pro==='1')
+      && (!ur.premium_until || new Date(ur.premium_until) > now));
+    const proNow = !!codePro || wasPro;
+    if (multi) {
+      const { error: cErr } = await sb.from('redeem_claims').insert([{ code: kode, username: username }]);
+      if (cErr) return toast('Kamu sudah pernah pakai kode ini.', 'err', 'Kode');
+    }
+    const plan = proNow ? 'pro' : 'premium';
+    const patch = { is_premium: true, is_pro: proNow, plan, daily_limit: DEFAULT_DAILY_LIMIT, premium_until: until.toISOString(), premium_daily_limit: dailyLim };
+    const { error: upErr } = await sb.from('rezzz-audio').update(patch).eq('username', username);
+    if (upErr) {
+      // Fallback jika kolom premium_daily_limit belum ada di DB
+      const { error: upErr2 } = await sb.from('rezzz-audio').update({ is_premium: true, is_pro: proNow, plan, daily_limit: DEFAULT_DAILY_LIMIT, premium_until: until.toISOString() }).eq('username', username);
+      if (upErr2) throw upErr2;
+    }
+    if (codePro) {
+      await sb.from('rezzz-audio').update({ is_pro: true, is_premium: true, plan: 'pro', daily_limit: DEFAULT_DAILY_LIMIT, premium_until: until.toISOString(), premium_daily_limit: null }).eq('username', username);
+    }
+    if (multi) await sb.from('redeem_codes').update({ use_count: (kd.use_count || 0) + 1 }).eq('code', kode);
+    else await sb.from('redeem_codes').update({ used: true }).eq('code', kode);
+    await checkPremiumStatus();
+    closeRedeem();
+    if (isTrialPro) {
+      toast('Trial Pro 1 hari aktif · 5 link batch · unlimited. Upgrade Pro biar selamanya.','ok','Trial Pro');
+    } else if (codePro) {
+      toast('Pro aktif · 5 link batch + unlimited','ok','Pro aktif');
+    } else if (isPermCode) {
+      toast('Permanen aktif · 1 link + unlimited','ok','Permanen aktif');
+    } else {
+      toast('+' + hari + ' hari · unlimited · sampai ' + until.toLocaleDateString('id-ID'), 'ok', 'Premium aktif');
+    }
+  } catch (e) {
+    toast(e.message, 'err', 'Error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Redeem';
+  }
+}
+
+$('audioFile').addEventListener('change', async e => {
+  if (!isLoggedIn) { toast('Login dulu.','info','Perlu login'); $('audioFile').value=''; return; }
+  await checkPremiumStatus();
+  const files = Array.from(e.target.files||[]);
+  if (!files.length) return;
+  // Premium & Pro: tanpa batas ukuran file. Free: 10MB.
+  const maxSize = isPremium ? null : MAX_SIZE_FREE;
+  for (const f of files) {
+    if (maxSize != null && f.size > maxSize) {
+      toast(f.name+' >10MB (batas free).','err','File besar');
+      $('audioFile').value=''; currentFiles=[]; originalFileNames=[]; $('downloadBtn').disabled=true; return;
+    }
+  }
+  currentFiles = files;
+  originalFileNames = files.map(f => f.name || '');
+
+  if (files.length===1) {
+    $('fileName').textContent = files[0].name;
+    player.src = URL.createObjectURL(files[0]);
+    setPlayerUI(true, files[0].name);
+    player.onloadedmetadata = () => {
+      const maxDur = isPremium ? MAX_DUR_PREM : MAX_DUR_FREE;
+      if (player.duration > maxDur) {
+        toast(isPremium ? 'File terlalu panjang (batas sangat tinggi).' : ('Upload max ~13 menit ('+maxDur+'s). Hasil download max 400s (free).'),'err','Terlalu panjang');
+        player.src=''; currentFiles=[]; $('fileName').textContent='MP3 · WAV · OGG';
+        setPlayerUI(false); $('downloadBtn').disabled=true; return;
+      }
+      $('timeDur').textContent = fmtTime(player.duration);
+      setPlayerUI(true, files[0].name);
+      $('downloadBtn').disabled = false;
+    };
+  } else {
+    $('fileName').textContent = files.length+' file dipilih';
+    player.src = URL.createObjectURL(files[0]);
+    setPlayerUI(true, files[0].name+' · +'+(files.length-1));
+    $('downloadBtn').disabled = false;
+  }
+});
+
+function setPreset(s,d,btn) {
+  if (!isLoggedIn) return toast('Login dulu.','info','Perlu login');
+  $('speed').value=s; $('db').value=d;
+  updateSpeed(s); updateDb(d);
+  document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+}
+function updateSpeed(v) {
+  player.playbackRate=v; $('speedText').textContent=v+'x';
+  $('descBox').innerHTML='<b>'+v+'x / '+$('db').value+'dB</b> · In Game ≈ <b>'+(1/v).toFixed(2)+'</b>';
+  if ($('playerSub')&&player.src) $('playerSub').textContent='Speed '+v+'x · '+$('db').value+' dB';
+}
+$('speed').addEventListener('input',()=>{ if(!isLoggedIn)return; updateSpeed(parseFloat($('speed').value)); document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on')); });
+function updateDb(v) {
+  $('dbText').textContent=v+' dB';
+  try{player.volume=Math.max(0.05,Math.min(1,Math.pow(10,Number(v)/20)));}catch(_){}
+  if ($('playerSub')&&player.src) $('playerSub').textContent='Speed '+$('speed').value+'x · '+v+' dB';
+  $('descBox').innerHTML='<b>'+$('speed').value+'x / '+v+'dB</b> · In Game ≈ <b>'+(1/parseFloat($('speed').value)).toFixed(2)+'</b>';
+}
+$('db').addEventListener('input',()=>{ if(!isLoggedIn)return; updateDb(parseFloat($('db').value)); });
+try{updateDb(parseFloat($('db').value));}catch(_){}
+
+function yieldToUI() {
+  return new Promise(function (r) { setTimeout(r, 0); });
+}
+function floatTo16(input) {
+  const out = new Int16Array(input.length);
+  for (let i = 0; i < input.length; i++) {
+    let s = Math.max(-1, Math.min(1, input[i]));
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+  }
+  return out;
+}
+/** Normalize peak saja (tanpa soft-limit agresif yang bikin burik) */
+function normalizePeak(buf, targetPeak) {
+  targetPeak = targetPeak == null ? 0.98 : targetPeak;
+  let peak = 0;
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < d.length; i++) {
+      const ax = Math.abs(d[i]);
+      if (ax > peak) peak = ax;
+    }
+  }
+  if (peak > 0.001 && Math.abs(peak - targetPeak) > 0.002) {
+    const g = targetPeak / peak;
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < d.length; i++) d[i] *= g;
+    }
+  }
+  return buf;
+}
+/** Soft-limit sangat ringan — hanya cegah clip, jangan hancurkan dinamika */
+function softLimitLight(buf, th) {
+  th = th == null ? 0.97 : th;
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < d.length; i++) {
+      const x = d[i];
+      const ax = Math.abs(x);
+      if (ax > th) {
+        d[i] = Math.sign(x) * (th + (1 - th) * Math.tanh((ax - th) / (1 - th + 1e-6) * 0.55));
+      }
+    }
+  }
+  return buf;
+}
+/** Noise ultra-kecil (hampir tidak terdengar) — hanya untuk bypass anti-detect */
+function addSubtleNoiseFast(buf, amount) {
+  amount = amount == null ? 0.00008 : amount;
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (Math.random() * 2 - 1) * amount;
+      d[i] += n;
+      if (i + 1 < d.length) d[i + 1] += n * 0.7;
+    }
+  }
+  return buf;
+}
+/** Encode MP3 async + yield supaya UI tidak freeze */
+async function bufferToMp3(buf, onProgress) {
+  const ch = Math.min(2, buf.numberOfChannels);
+  const rate = buf.sampleRate;
+
+  // Premium/Pro: 320 kbps (kualitas max MP3). Free: 192 kbps.
+  const bitrate = (typeof isPremium !== 'undefined' && isPremium) ? 320 : 192;
+  const enc = new lamejs.Mp3Encoder(
+    ch,
+    rate,
+    bitrate
+  );
+
+  const left = floatTo16(
+    buf.getChannelData(0)
+  );
+
+  const right = ch > 1
+    ? floatTo16(buf.getChannelData(1))
+    : null;
+
+  const blocks = [];
+  const size = 1152;
+  const total = left.length;
+
+  let lastYield = 0;
+
+  for (let i = 0; i < total; i += size) {
+    const l = left.subarray(
+      i,
+      Math.min(i + size, total)
+    );
+
+    let b;
+
+    if (ch === 1) {
+      b = enc.encodeBuffer(l);
+    } else {
+      const r = right.subarray(
+        i,
+        Math.min(i + size, total)
+      );
+
+      b = enc.encodeBuffer(l, r);
+    }
+
+    if (b && b.length) {
+      blocks.push(b);
+    }
+
+    if (i - lastYield > size * 40) {
+      lastYield = i;
+
+      if (onProgress) {
+        onProgress(
+          Math.min(
+            99,
+            Math.round((i / total) * 100)
+          )
+        );
+      }
+
+      await yieldToUI();
+    }
+  }
+
+  // Wajib flush supaya frame MP3 terakhir ikut masuk.
+  const end = enc.flush();
+
+  if (end && end.length) {
+    blocks.push(end);
+  }
+
+  if (onProgress) {
+    onProgress(100);
+  }
+
+  return new Blob(blocks, {
+    type: 'audio/mpeg'
+  });
+}
+/**
+ * Proses bersih (hampir murni speed + gain):
+ * - Sample rate 44.1 kHz
+ * - TANPA EQ warna (body/presence) — biar tidak beda jauh dari asli
+ * - Highpass sangat rendah (buang DC saja)
+ * - Lowpass longgar di dekat Nyquist
+ * - Pitch mikro random dihilangkan (bikin beda)
+ * - Noise ultra-kecil hanya di mode bypass
+ * - Normalize peak lembut, soft-limit hanya cegah clip
+ * - Encode 320 kbps (premium) / 192 kbps (free)
+ */
+async function processAudio(file, speedVal, dbVal, pitchVal) {
+  const ab = await file.arrayBuffer();
+  await yieldToUI();
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+
+  let src = await ctx.decodeAudioData(ab);
+  await yieldToUI();
+
+  const targetRate = 44100;
+
+  // Resample ke 44.1k hanya jika sample rate jauh lebih tinggi (biar encode stabil)
+  if (src.sampleRate > targetRate + 2000) {
+    const newLen = Math.max(1, Math.round(src.duration * targetRate));
+    const offlineResample = new OfflineAudioContext(
+      src.numberOfChannels,
+      newLen,
+      targetRate
+    );
+    const resampleSource = offlineResample.createBufferSource();
+    resampleSource.buffer = src;
+    resampleSource.connect(offlineResample.destination);
+    resampleSource.start(0);
+    src = await offlineResample.startRendering();
+    await yieldToUI();
+  }
+
+  const rate = src.sampleRate;
+
+  // Speed murni — pitch DIMATIKAN (bikin suara berubah drastis)
+  const effectiveSpeed = Math.max(0.05, Number(speedVal) || 1);
+
+  let outputDuration = src.duration / effectiveSpeed;
+  // Free saja dibatasi 400s (aman Roblox). Premium & Pro: TANPA BATAS sama sekali.
+  if (!isPremium && outputDuration > MAX_DUR_OUT) outputDuration = MAX_DUR_OUT;
+
+  // Tail kecil biar sample terakhir tidak terpotong
+  const tailSec = 0.012;
+  const frames = Math.max(1, Math.ceil((outputDuration + tailSec) * rate));
+
+  const off = new OfflineAudioContext(src.numberOfChannels, frames, rate);
+  const source = off.createBufferSource();
+  source.buffer = src;
+  source.playbackRate.value = effectiveSpeed;
+  source.detune.value = 0;
+
+  // Highpass sangat rendah — buang DC / rumble saja, tidak potong bass
+  const hp = off.createBiquadFilter();
+  hp.type = 'highpass';
+  hp.frequency.value = 18;
+  hp.Q.value = 0.707;
+
+  // Gain (dB)
+  const gain = off.createGain();
+  gain.gain.value = Math.pow(10, Number(dbVal) / 20);
+
+  // Lowpass longgar — jangan potong high frekuensi yang bikin "burik"/cempreng
+  const lp = off.createBiquadFilter();
+  lp.type = 'lowpass';
+  const nyq = rate * 0.5;
+  // Hampir full bandwidth; hanya sedikit di bawah Nyquist
+  lp.frequency.value = Math.min(nyq * 0.96, 20000);
+  lp.Q.value = 0.5;
+
+  // Chain minimal: source → HP → Gain → LP → out
+  source.connect(hp);
+  hp.connect(gain);
+  gain.connect(lp);
+  lp.connect(off.destination);
+
+  const playDuration = Math.min(src.duration, outputDuration * effectiveSpeed);
+  source.start(0, 0, Math.max(0.001, playDuration));
+
+  let rendered = await off.startRendering();
+  await yieldToUI();
+
+  // Post: normalize lembut + soft-limit sangat ringan
+  rendered = normalizePeak(rendered, 0.992);
+  rendered = softLimitLight(rendered, 0.988);
+
+  // Noise ultra-kecil HANYA di bypass (anti-detect), manual/clean tanpa noise
+  if (processMode === 'bypass') {
+    rendered = addSubtleNoiseFast(rendered, 0.00003);
+  }
+
+  try { await ctx.close(); } catch (_) {}
+  return rendered;
+}
+
+
+function setProcProgress(pct, label, sub) {
+  const wrap = $('procWrap');
+  const fill = $('procFill');
+  const pctEl = $('procPct');
+  const lab = $('procLabel');
+  const subEl = $('procSub');
+  if (!wrap) return;
+  pct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  wrap.classList.add('on');
+  if (fill) fill.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+  if (lab && label) lab.textContent = label;
+  if (subEl && sub != null) subEl.textContent = sub;
+}
+function hideProcProgress() {
+  const wrap = $('procWrap');
+  if (!wrap) return;
+  wrap.classList.remove('on');
+  if ($('procFill')) $('procFill').style.width = '0%';
+  if ($('procPct')) $('procPct').textContent = '0%';
+}
+function showProcBusy(btn, on) {
+  if (!btn) return;
+  if (on) btn.classList.add('busy');
+  else btn.classList.remove('busy');
+}
+
+$('downloadBtn').addEventListener('click', async () => {
+  if (!isLoggedIn) return toast('Login dulu.','info','Perlu login');
+  const username = localStorage.getItem('loginUser');
+  try {
+    await checkDailyReset(username);
+  } catch (error) {
+    console.error('Gagal mereset kuota sebelum konversi:', error);
+    toast('Gagal memeriksa kuota harian: ' + error.message, 'err', 'Limit');
+    return;
+  }
+  await checkPremiumStatus();
+  if (!isLoggedIn) return;
+  if (!currentFiles.length) return toast('Pilih file dulu.','info','Belum ada file');
+  const { data: rows, error } = await sb.from('rezzz-audio').select('*').eq('username',username);
+  const data = pickUserRow(rows);
+  if (error||!data) return toast('Coba login ulang.','err','Error');
+  const total = currentFiles.length;
+  // Batas harian: free=3 (atau 10 saat event), premium 3hari=25, 7hari=80, sisanya unlimited
+  const freeLim = getEffectiveFreeLimit();
+  const effectiveLimit = !isPremium
+    ? freeLim
+    : (premiumDailyLimit != null && premiumDailyLimit > 0 ? premiumDailyLimit : null);
+  if (effectiveLimit != null) {
+    const sisa = effectiveLimit - (data.daily_count || 0);
+    if (sisa <= 0) {
+      toast(isPremium ? ('Limit premium hari ini habis (' + effectiveLimit + '/hari).') : ('Limit free habis' + (isFreeEventActive() ? ' (event 5x).' : '.')), 'err', 'Limit');
+      if (!isPremium) {
+        setTimeout(()=>{ if(confirm('Limit habis!\n\nPremium dari Rp20rb.\nBuka WhatsApp?')) window.open('https://wa.me/6283135744309?text='+encodeURIComponent('Halo, mau beli premium ZenooStudio'),'_blank'); },400);
+      }
+      return;
+    }
+    if (total > sisa) return toast('Sisa ' + sisa + 'x hari ini, kamu pilih ' + total + ' file.', 'err', 'Limit');
+  }
+  $('downloadBtn').disabled=true;
+  showProcBusy($('downloadBtn'), true);
+  setProcProgress(0, 'Memulai...', '0 / ' + currentFiles.length + ' file');
+  let speedVal=parseFloat($('speed').value), dbVal=parseFloat($('db').value);
+  // Bypass: rekomendasi bersih 3.0x / -6dB · pitch dimatikan
+  if (processMode === 'bypass') { speedVal=3.0; dbVal=-6; }
+  if (processMode === 'clean') { speedVal=1; dbVal=0; }
+  const pitchVal = 0; // pitch selalu OFF
+  const maxDur = isPremium ? MAX_DUR_PREM : MAX_DUR_FREE;
+  // SELALU gunakan nama asli yang disimpan sebelum proses/edit.
+  // Jangan mengambil nama dari blob/server/API karena bisa berupa UUID/random.
+  const makeName = i => {
+    const remembered = originalFileNames[i];
+
+    const fallback = (
+      currentFiles[i] && currentFiles[i].name
+        ? currentFiles[i].name
+        : ('audio_' + (i + 1) + '.mp3')
+    );
+
+    const originalName = remembered || fallback;
+
+    const base = String(originalName)
+      .replace(/\.[^.]+$/, '')
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim() || ('audio_' + (i + 1));
+
+    return base + '.mp3';
+  };
+  let ok=0;
+  for (let i=0;i<total;i++) {
+    const file=currentFiles[i];
+    $('downloadBtn').textContent='Proses '+(i+1)+'/'+total+'...';
+    setProcProgress(Math.round((i/total)*100), 'Proses file '+(i+1)+'/'+total, file.name||'');
+    try {
+      const tmp=URL.createObjectURL(file), audioProbe=new Audio();
+      await new Promise((res,rej)=>{audioProbe.onloadedmetadata=res;audioProbe.onerror=rej;audioProbe.src=tmp;});
+      URL.revokeObjectURL(tmp);
+      if (audioProbe.duration > maxDur) {
+        toast(file.name+' di-skip (upload terlalu panjang).','info','Skip');
+        continue;
+      }
+      // Hitung daily_count hanya jika ada batas (free / premium berbatas — premium sekarang unlimited)
+      if (effectiveLimit != null) {
+        await sb.from('rezzz-audio').update({daily_count:(data.daily_count||0)+1}).eq('username',username);
+        data.daily_count=(data.daily_count||0)+1;
+      }
+      $('downloadBtn').textContent = 'Render ' + (i + 1) + '/' + total + '...';
+      setProcProgress(Math.round((i/total)*100 + 8), 'Render ' + (i + 1) + '/' + total, file.name||'');
+      const rendered = await processAudio(file, speedVal, dbVal, pitchVal);
+      $('downloadBtn').textContent = 'Encode ' + (i + 1) + '/' + total + '...';
+      const blob = await bufferToMp3(rendered, function (pct) {
+        $('downloadBtn').textContent = 'Encode ' + (i + 1) + '/' + total + ' · ' + pct + '%';
+        // progress total: base file + encode portion
+        const base = (i / total) * 100;
+        const slice = (1 / total) * 100;
+        const overall = Math.round(base + (pct / 100) * slice * 0.9 + slice * 0.1);
+        setProcProgress(overall, 'Encode ' + (i + 1) + '/' + total + ' · ' + pct + '%', file.name || '');
+      });
+      const dl = document.createElement('a');
+      dl.href = URL.createObjectURL(blob); dl.download = makeName(i); dl.click();
+      URL.revokeObjectURL(dl.href);
+      ok++;
+      setProcProgress(Math.round(((i+1)/total)*100), 'Selesai ' + (i+1) + '/' + total, makeName(i));
+      addHistory({ name: makeName(i), speed: speedVal, db: dbVal, pitch: pitchVal, original: file.name, thumb: (file && file.__rezzThumb) || linkMetaByName[file.name] || linkMetaByName[makeName(i)] || '', sourceUrl: (file && file.__rezzSource) || '' });
+      bumpTotalMusic(1);
+      await refreshLimit();
+      if (total>1) await new Promise(r=>setTimeout(r,400));
+    } catch(err) { toast(file.name+' — '+err.message,'err','Gagal'); }
+  }
+  setProcProgress(100, ok ? 'Selesai!' : 'Gagal', ok + '/' + total + ' file');
+  await new Promise(r => setTimeout(r, 600));
+  hideProcProgress();
+  showProcBusy($('downloadBtn'), false);
+  $('downloadBtn').disabled=false;
+  $('downloadBtn').textContent='Konversi & Download MP3';
+  await refreshLimit();
+  if (ok) toast(ok+'/'+total+' file berhasil','ok','Selesai');
+});
+
+/** Cache meta terakhir dari link (judul + thumbnail) per nama file */
+const linkMetaByName = {};
+function ytThumbFromUrl(url) {
+  if (!url) return '';
+  try {
+    let id = '';
+    const s = String(url);
+    if (/youtu\.be\//i.test(s)) id = s.split(/youtu\.be\//i)[1].split(/[?&#/]/)[0];
+    else if (/[?&]v=/.test(s)) id = (s.match(/[?&]v=([^&]+)/) || [])[1] || '';
+    else {
+      const m = s.match(/\/(shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
+      if (m) id = m[2];
+    }
+    if (id && /^[A-Za-z0-9_-]{6,}$/.test(id)) {
+      return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg';
+    }
+  } catch (_) {}
+  return '';
+}
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+async function addHistory(entry) {
+  const thumb = entry.thumb || linkMetaByName[entry.name] || linkMetaByName[entry.original] || '';
+  const sourceUrl = entry.sourceUrl || '';
+  try {
+    const row = {
+      username: localStorage.getItem('loginUser')||'anon',
+      file_name: entry.name||'file',
+      original_name: entry.original||'',
+      speed: entry.speed,
+      db_val: entry.db,
+      created_at: new Date().toISOString()
+    };
+    if (thumb) row.thumb_url = thumb;
+    if (sourceUrl) row.source_url = sourceUrl;
+    let { error } = await sb.from('rezzz_history').insert([row]);
+    if (error && (thumb || sourceUrl)) {
+      delete row.thumb_url; delete row.source_url;
+      const r2 = await sb.from('rezzz_history').insert([row]);
+      error = r2.error;
+    }
+    if (error) console.warn('addHistory insert failed:', error.message);
+    try {
+      const key = 'rezz_hist_meta';
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.unshift({ name: entry.name, original: entry.original, thumb: thumb, sourceUrl: sourceUrl, at: Date.now() });
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 80)));
+    } catch (_) {}
+  } catch(e) { console.warn('addHistory error:', e); }
+  renderHistory(true);
+}
+function localThumbFor(name, original) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('rezz_hist_meta') || '[]');
+    const hit = arr.find(function(x) {
+      return (name && x.name === name) || (original && x.original === original) || (name && x.original === name);
+    });
+    return hit && hit.thumb ? hit.thumb : '';
+  } catch (_) { return ''; }
+}
+let _histSeq = 0, _histCleanAt = 0, _histRetry = 0;
+/** Timestamp dari DB kadang tanpa zona (timestamp without tz) → anggap UTC supaya jam tidak geser */
+function parseHistTs(v) {
+  if (!v) return null;
+  let s = String(v);
+  if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(s) && !/(Z|[+-]\d{2}:?\d{2})$/i.test(s)) s = s.replace(' ', 'T') + 'Z';
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+function histItemHtml(h) {
+  const dt = parseHistTs(h.created_at);
+  const when = dt ? dt.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  const name = escHtml(h.file_name || 'file');
+  const user = escHtml(h.username || 'user');
+  const sp = h.speed != null ? h.speed : '';
+  const dbv = h.db_val != null ? h.db_val : '';
+  const game = sp ? (1 / Number(sp)).toFixed(4) : '';
+  const thumb = h.thumb_url || localThumbFor(h.file_name, h.original_name) || ytThumbFromUrl(h.source_url || '');
+  const thumbHtml = thumb
+    ? '<img class="hist-thumb" src="' + escHtml(thumb) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=hist-ph>🎵</div>\'">'
+    : '<div class="hist-ph">🎵</div>';
+  return '<div class="hist-i">' + thumbHtml +
+    '<div class="hist-body"><div class="hist-i-t"><span class="hist-n">' + name + '</span><span class="hist-tm">' + when + '</span></div>' +
+    '<div class="tags"><span class="tag">@' + user + '</span><span class="tag">' + sp + 'x</span><span class="tag">' + dbv + ' dB</span>' +
+    (game ? '<span class="tag">IG ' + game + '</span>' : '') + '</div></div></div>';
+}
+/** silent=true → tanpa tulisan "Memuat..." (auto-refresh). Hanya render terbaru yang dipakai (anti balapan). */
+async function renderHistory(silent) {
+  const list = $('histList');
+  if (!list) return;
+  const my = ++_histSeq;
+  const hasItems = !!list.querySelector('.hist-i');
+  if (silent !== true && !hasItems) list.innerHTML = '<div class="hist-e">Memuat...</div>';
+  const cutMs = Date.now() - 12 * 3600 * 1000;
+  const cut = new Date(cutMs).toISOString();
+  // Hapus data >12 jam: maksimal 1x per 10 menit, error diabaikan (tidak ganggu tampilan)
+  if (Date.now() - _histCleanAt > 600000) {
+    _histCleanAt = Date.now();
+    try { await sb.from('rezzz_history').delete().lt('created_at', cut); } catch (_) {}
+  }
+  try {
+    const { data, error } = await sb.from('rezzz_history')
+      .select('*')
+      .gte('created_at', cut)
+      .order('created_at', { ascending: false })
+      .limit(60);
+    if (my !== _histSeq) return;
+    if (error) throw error;
+    _histRetry = 0;
+    // Saring lagi di browser supaya item >12 jam tidak nyangkut
+    const rows = (data || []).filter(function (h) {
+      const d = parseHistTs(h.created_at);
+      return !d || d.getTime() >= cutMs;
+    }).slice(0, 40);
+    if (!rows.length) {
+      list.innerHTML = '<div class="hist-e">Belum ada riwayat</div>';
+      return;
+    }
+    list.innerHTML = rows.map(histItemHtml).join('');
+  } catch (e) {
+    if (my !== _histSeq) return;
+    console.warn('renderHistory error:', e && (e.message || e));
+    if (_histRetry < 2) {
+      _histRetry++;
+      setTimeout(function () { renderHistory(true); }, 1500 * _histRetry);
+      return;
+    }
+    // Riwayat lama tetap ditampilkan kalau ada; kalau kosong, beri tombol coba lagi
+    if (!list.querySelector('.hist-i')) {
+      list.innerHTML = '<div class="hist-e">Riwayat gagal dimuat.<br><button class="hist-b" type="button" style="margin-top:10px" onclick="_histRetry=0;renderHistory()">Coba lagi</button></div>';
+    }
+  }
+}
+
+/** Jumlah link yang boleh: Pro/Trial Pro = 5, Permanen = 1, lainnya = 0 (terkunci) */
+function getLinkLimit() {
+  if (isPro) return LINK_LIMIT_PRO;
+  if (isPremium && isPermanent) return LINK_LIMIT_PERM;
+  if (!isPremium) return LINK_LIMIT_FREE;
+  return 0;
+}
+
+function updateLinkInputUI() {
+  const single = $('linkInput');
+  const proBox = $('linkInputsPro');
+  const tip = $('linkTip');
+  const lim = getLinkLimit();
+  if (lim > 1) {
+    if (single) single.style.display = 'none';
+    if (proBox) proBox.style.display = 'block';
+    if (tip) tip.innerHTML = '<b>Pro / Trial Pro</b> · isi sampai <b>' + lim + ' kolom</b> · auto <b>3x / -6dB</b> · tanpa pitch · YT/TikTok/SC';
+  } else {
+    if (proBox) proBox.style.display = 'none';
+    if (single) single.style.display = 'block';
+    if (tip) {
+      if (lim === 1) {
+        tip.innerHTML = (isPremium ? '<b>Permanen</b>' : '<b>Free</b>') + ' · 1 link · auto <b>3x / -6dB</b> · tanpa pitch · YT/TikTok/SC<br><span style="opacity:.85">' + (isPremium ? '' : 'Kena limit harian free · ') + 'Mau ' + LINK_LIMIT_PRO + ' link? Upgrade ke <b>Pro</b> di Toko</span>';
+      } else {
+        tip.innerHTML = '<b>Fitur link terkunci</b> · Tersedia di paket <b>Permanen</b> (1 link) dan <b>Pro</b> (' + LINK_LIMIT_PRO + ' link).<br><span style="opacity:.85">Upload file tetap gratis sesuai limit. Lihat tab <b>Toko</b>.</span>';
+      }
+    }
+  }
+}
+
+/** Toko selalu tampil lengkap (ada tab Toko) */
+function updateStoreVisibility(sisaHari) {
+  const block = $('storePremiumBlock');
+  if (block) block.style.display = 'block';
+}
+
+function switchMode(mode) {
+  if (mode === 'link') {
+    if (!isLoggedIn) return toast('Login dulu.','info','Perlu login');
+    if (getLinkLimit() < 1) {
+      toast('Fitur link tersedia di paket Permanen (1 link) dan Pro (5 link). Lihat tab Toko.','info','Fitur Link');
+      return;
+    }
+  }
+  $('uploadMode').style.display = mode==='upload'?'block':'none';
+  $('linkMode').style.display = mode==='link'?'block':'none';
+  $('btnUploadMode').classList.toggle('on', mode==='upload');
+  $('btnLinkMode').classList.toggle('on', mode==='link');
+  updateLinkInputUI();
+}
+
+function isMediaLink(v) {
+  v = (v || '').trim().toLowerCase();
+  if (!v) return false;
+  return (
+    v.includes('youtube.com') || v.includes('youtu.be') ||
+    v.includes('tiktok.com') || v.includes('vm.tiktok') || v.includes('vt.tiktok') ||
+    v.includes('soundcloud.com') || v.includes('on.soundcloud.com') ||
+    /^https?:\/\//i.test(v)
+  );
+}
+if ($('linkInput')) {
+  $('linkInput').addEventListener('paste', () => {
+    setTimeout(() => {
+      if (isMediaLink($('linkInput').value)) {
+        toast('Link siap. Tekan tombol "Ambil Audio dari Link".','info','Link');
+      }
+    }, 100);
+  });
+}
+['linkInput1','linkInput2','linkInput3','linkInput4','linkInput5','linkInput6','linkInput7','linkInput8','linkInput9','linkInput10'].forEach(function(id) {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('paste', () => {
+    setTimeout(() => {
+      // Pro: jangan auto-download batch; user isi dulu baru klik tombol
+    }, 100);
+  });
+});
+/** Bersihkan URL YT / TikTok / SoundCloud biar API download lebih stabil */
+function cleanMediaUrl(url) {
+  url = (url || '').trim();
+  if (!url) return url;
+  try {
+    // YouTube
+    if (/youtu\.be\//i.test(url)) {
+      const id = url.split(/youtu\.be\//i)[1].split(/[?&#/]/)[0];
+      if (id) return 'https://www.youtube.com/watch?v=' + id;
+    }
+    if (/youtube\.com|youtube-nocookie\.com/i.test(url)) {
+      const u = new URL(url);
+      const v = u.searchParams.get('v');
+      if (v) return 'https://www.youtube.com/watch?v=' + v;
+      // /shorts/ID atau /live/ID
+      const m = u.pathname.match(/\/(shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
+      if (m) return 'https://www.youtube.com/watch?v=' + m[2];
+    }
+    // TikTok — biarkan full path video, buang query tracking
+    if (/tiktok\.com|vm\.tiktok|vt\.tiktok/i.test(url)) {
+      const u = new URL(url.startsWith('http') ? url : 'https://' + url);
+      // vm/vt short link: biarkan origin+path (redirect di-handle backend)
+      if (/vm\.tiktok|vt\.tiktok/i.test(u.hostname)) {
+        return u.origin + u.pathname.replace(/\/$/, '');
+      }
+      // standard: /@user/video/ID
+      const m = u.pathname.match(/(@[^/]+\/video\/\d+)/);
+      if (m) return 'https://www.tiktok.com/' + m[1];
+      return u.origin + u.pathname.replace(/\/$/, '');
+    }
+    // SoundCloud — short on.soundcloud.com & track URL
+    if (/soundcloud\.com/i.test(url)) {
+      const u = new URL(url.startsWith('http') ? url : 'https://' + url);
+      // on.soundcloud.com/xxxx biarkan utuh (tanpa query)
+      return u.origin + u.pathname.replace(/\/$/, '');
+    }
+  } catch (_) {}
+  try {
+    const u = new URL(url);
+    return u.origin + u.pathname.replace(/\/$/, '');
+  } catch (_) {
+    return url.split('?')[0].split('&')[0];
+  }
+}
+function cleanYoutubeUrl(url) { return cleanMediaUrl(url); }
+function parseFilenameFromCD(cd) {
+  if (!cd) return '';
+  let m = cd.match(/filename\*\s*=\s*(?:UTF-8''|utf-8'')([^;\n]+)/i);
+  if (m && m[1]) {
+    try { return decodeURIComponent(m[1].trim().replace(/^["']|["']$/g, '')); } catch(_) {}
+  }
+  m = cd.match(/filename\s*=\s*((['"]).*?\2|[^;\n]*)/i);
+  if (m && m[1]) {
+    let s = m[1].trim().replace(/^["']|["']$/g, '');
+    try { s = decodeURIComponent(s); } catch(_) {}
+    return s;
+  }
+  return '';
+}
+function looksLikeVideoId(name) {
+  const base = String(name || '').replace(/\.[^.]+$/, '');
+  // YouTube id biasanya 11 karakter [A-Za-z0-9_-]
+  return /^[A-Za-z0-9_-]{10,12}$/.test(base);
+}
+/** Ambil judul + thumbnail media (YouTube / SoundCloud) via oEmbed */
+async function fetchMediaMeta(mediaUrl) {
+  const empty = { title: '', thumb: '', author: '' };
+  const tryFetch = async (apiUrl, ms) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function() { try { ctrl.abort(); } catch(_){} }, ms || 2000);
+    try {
+      const r = await fetch(apiUrl, { signal: ctrl.signal });
+      if (!r.ok) return null;
+      const j = await r.json();
+      if (!j) return null;
+      let t = (j.title) ? String(j.title).trim() : '';
+      const author = (j.author_name) ? String(j.author_name).trim() : '';
+      if (t && author && /soundcloud/i.test(mediaUrl)) {
+        if (t.toLowerCase().indexOf(author.toLowerCase()) === -1) t = author + ' - ' + t;
+      }
+      let thumb = '';
+      if (j.thumbnail_url) thumb = String(j.thumbnail_url);
+      else if (j.thumbnail) thumb = String(j.thumbnail);
+      return { title: t, thumb: thumb, author: author };
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  try {
+    const enc = encodeURIComponent(mediaUrl);
+    const isYt = /youtube\.com|youtu\.be/i.test(mediaUrl);
+    const isSc = /soundcloud\.com|on\.soundcloud/i.test(mediaUrl);
+    const jobs = [];
+    if (isYt) jobs.push(tryFetch('https://www.youtube.com/oembed?format=json&url=' + enc, 1800));
+    if (isSc) jobs.push(tryFetch('https://soundcloud.com/oembed?format=json&url=' + enc, 1800));
+    jobs.push(tryFetch('https://noembed.com/embed?url=' + enc, 1800));
+    const results = await Promise.all(jobs);
+    for (let i = 0; i < results.length; i++) {
+      if (results[i] && (results[i].title || results[i].thumb)) {
+        if (!results[i].thumb) results[i].thumb = ytThumbFromUrl(mediaUrl);
+        return results[i];
+      }
+    }
+  } catch (_) {}
+  return { title: '', thumb: ytThumbFromUrl(mediaUrl), author: '' };
+}
+async function fetchMediaTitle(mediaUrl) {
+  const m = await fetchMediaMeta(mediaUrl);
+  return (m && m.title) || '';
+}
+/** Alias lama — tetap kompatibel */
+async function fetchYoutubeTitle(watchUrl) {
+  return fetchMediaTitle(watchUrl);
+}
+function humanizeLinkError(raw, url) {
+  const t = String(raw || '');
+  const low = t.toLowerCase();
+  if (low.includes('drm') || low.includes('drm protected')) {
+    return 'SoundCloud ini dilindungi DRM — tidak bisa diunduh. Coba track lain / upload file manual.';
+  }
+  if (low.includes('sign in to confirm') || low.includes('not a bot') || low.includes('verifikasi') || low.includes('ytdlp_cookies')) {
+    return 'YouTube minta verifikasi bot. Admin: update yt-dlp atau set cookies.';
+  }
+  if (/\bprivate video\b|video is private|video private/i.test(t)) {
+    return 'Video private — tidak bisa diambil.';
+  }
+  if (low.includes('login required') && (low.includes('private') || low.includes('members only'))) {
+    return 'Link private / butuh login — tidak bisa diambil.';
+  }
+  if (low.includes('requested format is not available')) {
+    return 'Server gagal memilih format audio YouTube. Coba ulang sekali.';
+  }
+  if (low.includes('video unavailable') || low.includes('this video is unavailable') || low.includes('removed')) {
+    return 'Video/audio memang tidak tersedia atau sudah dihapus.';
+  }
+  if (low.includes('geo') || low.includes('region')) {
+    return 'Diblokir wilayah (geo-restricted).';
+  }
+  if (low.includes('403') || low.includes('forbidden')) {
+    return 'Akses ditolak (403). Coba lagi sebentar / update yt-dlp di server.';
+  }
+  // JSON error from API
+  try {
+    const j = JSON.parse(t);
+    if (j && (j.error || j.message)) return humanizeLinkError(j.error || j.message, url);
+  } catch (_) {}
+  // strip noisy yt-dlp prefix
+  let m = t.match(/ERROR:\s*\[[^\]]+\]\s*\d+:\s*(.+)/i);
+  if (m) return m[1].replace(/\\n/g, ' ').trim();
+  m = t.match(/"error"\s*:\s*"([^"]+)"/i);
+  if (m) return m[1].replace(/\\n/g, ' ').trim().slice(0, 160);
+  return (t.replace(/\\n/g, ' ').trim() || 'Gagal ambil audio').slice(0, 180);
+}
+function looksLikeRandomFilename(name) {
+  const s = String(name || '')
+    .replace(/\.[^.]+$/, '')
+    .trim();
+
+  if (!s) return true;
+
+  // UUID standar
+  if (
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(s)
+  ) {
+    return true;
+  }
+
+  // Nama random hex panjang
+  if (/^[0-9a-f]{20,}$/i.test(s)) {
+    return true;
+  }
+
+  // Nama random alphanumeric panjang tanpa spasi
+  if (
+    /^[A-Za-z0-9_-]{24,}$/.test(s) &&
+    !/[aeiou]/i.test(s)
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+async function fetchOneLink(url) {
+  const cleanUrl = cleanYoutubeUrl(url);
+  const isYoutube = /youtube\.com|youtu\.be/i.test(cleanUrl);
+  const isSoundCloud = /soundcloud\.com|on\.soundcloud/i.test(cleanUrl);
+
+  // Ambil judul + thumbnail PARALEL dengan download
+  const metaPromise = fetchMediaMeta(cleanUrl).catch(function() {
+    return { title: '', thumb: ytThumbFromUrl(cleanUrl), author: '' };
+  });
+  const titlePromise = metaPromise.then(function(m) { return (m && m.title) || ''; });
+
+  // Timeout 3 menit — YouTube kadang lambat di VPS
+  const ctrl = new AbortController();
+  const apiTimer = setTimeout(function() {
+    try { ctrl.abort(); } catch (_) {}
+  }, 180000);
+
+  let res;
+  try {
+    res = await fetch(REZZ_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: cleanUrl }),
+      signal: ctrl.signal
+    });
+  } catch (e) {
+    clearTimeout(apiTimer);
+    if (e && e.name === 'AbortError') {
+      throw new Error('Server >3 menit belum selesai. Cek VPS / yt-dlp / koneksi server.');
+    }
+    throw new Error((e && e.message) || 'Gagal konek ke server download');
+  }
+  clearTimeout(apiTimer);
+
+  if (!res.ok) {
+    const raw = await res.text().catch(function() { return ''; });
+    throw new Error(
+      humanizeLinkError(raw, cleanUrl) || ('HTTP ' + res.status)
+    );
+  }
+
+  const blob = await res.blob();
+
+  if (!blob || blob.size < 1000) {
+    throw new Error('File terlalu kecil / gagal');
+  }
+
+  // Premium & Pro: tanpa batas MB. Free: 10MB.
+  if (!isPremium && !isPro) {
+    const maxSize = MAX_SIZE_FREE;
+    if (blob.size > maxSize) {
+      throw new Error(
+        'File >' +
+        Math.round(maxSize / 1024 / 1024) +
+        'MB (batas free)'
+      );
+    }
+  }
+
+  // Nama file: prioritaskan judul YT/SC (sudah jalan paralel), lalu CD, lalu path URL
+  let fname = '';
+  try {
+    const title = await titlePromise;
+    if (title && String(title).trim()) {
+      fname = String(title).trim() + '.mp3';
+    }
+  } catch (_) {}
+
+  if (!fname) {
+    const cdName = parseFilenameFromCD(
+      res.headers.get('content-disposition')
+    );
+    // Abaikan nama random dari server (UUID / hex panjang)
+    if (cdName && cdName.trim() && !looksLikeRandomFilename(cdName) && !looksLikeVideoId(cdName)) {
+      fname = cdName.trim();
+    }
+  }
+
+  if (!fname) {
+    try {
+      const u = new URL(cleanUrl);
+      const parts = u.pathname.split('/').filter(Boolean);
+      // SoundCloud: /artist/track-name → "artist - track-name"
+      if (isSoundCloud && parts.length >= 2) {
+        const artist = decodeURIComponent(parts[parts.length - 2] || '').replace(/^@/, '');
+        let track = decodeURIComponent(parts[parts.length - 1] || '').replace(/\.[^.]+$/, '');
+        // Skip short-link path (on.soundcloud.com/xxxx)
+        if (track && !/^s-?[A-Za-z0-9_-]{4,12}$/i.test(track) && !looksLikeRandomFilename(track)) {
+          track = track.replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+          const art = artist.replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+          fname = (art && art !== 'sets' && art !== 'tracks' ? (art + ' - ') : '') + track + '.mp3';
+        }
+      }
+      if (!fname) {
+        let pathName = decodeURIComponent(parts[parts.length - 1] || '').trim();
+        if (pathName) {
+          pathName = pathName.replace(/\.[^.]+$/, '');
+          if (pathName && !looksLikeRandomFilename(pathName) && !looksLikeVideoId(pathName)) {
+            // SoundCloud slug: ganti - jadi spasi biar lebih enak dibaca
+            if (isSoundCloud) pathName = pathName.replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+            fname = pathName + '.mp3';
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (!fname && isYoutube) {
+    try {
+      const id = cleanUrl.includes('v=')
+        ? cleanUrl.split('v=')[1].split('&')[0]
+        : 'audio';
+      fname = id + '.mp3';
+    } catch (_) {
+      fname = 'audio.html';
+    }
+  }
+
+  if (!fname) fname = 'audio.html';
+
+  fname = fname
+    .replace(/[\\/:*?"<>|]/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!/\.(mp3|m4a|ogg|wav|webm)$/i.test(fname)) {
+    fname += '.mp3';
+  }
+
+  const file = new File(
+    [blob],
+    fname,
+    { type: blob.type || 'audio/mpeg' }
+  );
+
+  try {
+    const meta = await metaPromise.catch(function(){ return null; });
+    let thumb = (meta && meta.thumb) || ytThumbFromUrl(cleanUrl) || '';
+    if (thumb) {
+      linkMetaByName[fname] = thumb;
+      linkMetaByName[fname.replace(/\.mp3$/i, '')] = thumb;
+    }
+    file.__rezzThumb = thumb;
+    file.__rezzSource = cleanUrl;
+  } catch (_) {}
+
+  return file;
+}
+async function ambilAudioDariLink(autoDownload) {
+  if (!isLoggedIn) return toast('Login dulu.','info','Perlu login');
+  await checkPremiumStatus();
+  // Fitur link: Permanen = 1 link, Pro / Trial Pro = 5 link
+  const linkLimit = getLinkLimit();
+  if (linkLimit < 1) {
+    toast('Fitur link tersedia di paket Permanen (1 link) dan Pro (5 link). Lihat tab Toko.','info','Fitur Link');
+    return;
+  }
+  let urls = [];
+  if (linkLimit > 1 && $('linkInputsPro') && $('linkInputsPro').style.display !== 'none') {
+    for (let n = 1; n <= linkLimit; n++) {
+      const v = ($('linkInput' + n) && $('linkInput' + n).value || '').trim();
+      if (v) urls.push(v);
+    }
+  } else {
+    const one = ($('linkInput').value||'').trim();
+    if (one) urls = [one];
+  }
+  if (!urls.length) return toast('Tempel link dulu.','err','Link kosong');
+  if (urls.length > linkLimit) {
+    toast('Maksimal ' + linkLimit + ' link untuk paketmu.' + (linkLimit < LINK_LIMIT_PRO ? ' Upgrade ke Pro untuk ' + LINK_LIMIT_PRO + ' link.' : ''),'info','Limit');
+    urls = urls.slice(0, linkLimit);
+  }
+  const btn = $('ambilLinkBtn');
+  btn.disabled=true;
+  const got = [];
+  // Animasi status biar user tahu masih proses (server sedang ambil audio)
+  let spinN = 0;
+  const spinFrames = ['Mengunduh', 'Mengunduh.', 'Mengunduh..', 'Mengunduh...'];
+  const spinTimer = setInterval(function() {
+    spinN = (spinN + 1) % spinFrames.length;
+    if (btn && btn.disabled) {
+      const base = btn.getAttribute('data-base') || 'Mengunduh';
+      btn.textContent = base + spinFrames[spinN].slice(9);
+    }
+  }, 450);
+  try {
+    for (let i=0;i<urls.length;i++) {
+      const baseLabel = 'Server ambil audio '+(i+1)+'/'+urls.length;
+      btn.setAttribute('data-base', baseLabel);
+      btn.textContent = baseLabel + '...';
+      try {
+        const file = await fetchOneLink(urls[i]);
+        got.push(file);
+      } catch(err) {
+        toast('Link '+(i+1)+': '+(err.message||'gagal'),'err','Gagal');
+      }
+    }
+    if (!got.length) throw new Error('Tidak ada audio yang berhasil diambil');
+    currentFiles = got;
+
+    // Simpan nama asli hasil fetch SEBELUM proses/edit.
+    // makeName() hanya membaca array ini.
+    originalFileNames = got.map(f => f.name || '');
+
+    const fname = got[0].name + (got.length>1 ? (' · +'+(got.length-1)) : '');
+    $('fileName').textContent = got.length>1 ? (got.length+' file dari link') : got[0].name;
+    player.src = URL.createObjectURL(got[0]);
+    setPreset(3.0,-6,$('preset3x'));
+    setPlayerUI(true, fname);
+    $('downloadBtn').disabled = false;
+    toast(got.length+' audio siap · set 3x','ok','Berhasil');
+    switchMode('upload');
+    // Auto konversi + download (nama file asli lewat makeName)
+    if (autoDownload !== false && got.length === 1) {
+      await new Promise(r => {
+        if (player.readyState >= 1) return r();
+        player.onloadedmetadata = () => r();
+        setTimeout(r, 900);
+      });
+      const maxDur = isPremium ? MAX_DUR_PREM : MAX_DUR_FREE;
+      if (player.duration > maxDur) {
+        toast(isPremium ? 'File terlalu panjang (batas sangat tinggi).' : 'Upload max ~13 menit. Hasil max 400s (free).','err','Terlalu panjang');
+        return;
+      }
+      $('downloadBtn').click();
+    }
+  } catch(err) {
+    console.error(err);
+    toast(err.message||'Gagal ambil audio.','err','Gagal');
+  } finally {
+    try { clearInterval(spinTimer); } catch (_) {}
+    btn.disabled=false;
+    btn.removeAttribute('data-base');
+    btn.textContent='Ambil Audio dari Link';
+  }
+}
+
+// ===== BELI PREMIUM =====
+const DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1535903518500585532/d5Q28cMciRVpLzrS4Pfx6xwykNSDXmzFdFcmSQUEi26EODKx83PM8VHb_Eck67QYd8ru';
+let currentBeli = { package: '', price: 0, label: '' };
+
+function openBeli(pkg, price, label) {
+  currentBeli = { package: pkg, price, label };
+  $('beliTitle').textContent = 'Beli ' + label + ' · Rp ' + price.toLocaleString('id-ID');
+  $('beliWA').value = '';
+  $('beliBukti').value = '';
+  if ($('beliBuktiName')) $('beliBuktiName').textContent = '';
+  $('beliModal').classList.add('show');
+}
+function closeBeli() {
+  $('beliModal').classList.remove('show');
+}
+$('beliBukti').addEventListener('change', function() {
+  const f = this.files[0];
+  if ($('beliBuktiName')) {
+    $('beliBuktiName').textContent = f ? ('✓ ' + f.name) : '';
+  }
+});
+
+async function submitBeli() {
+  const wa = ($('beliWA').value || '').trim().replace(/\D/g, '');
+  const file = $('beliBukti').files[0];
+  if (!wa || wa.length < 10) return toast('Isi nomor WhatsApp yang valid.','err','WA');
+  if (!file) return toast('Upload bukti transfer dulu.','err','Bukti');
+
+  const btn = $('beliSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Mengirim...';
+
+  try {
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    const path = 'bukti/' + Date.now() + '_' + wa + '.' + ext;
+    const { error: upErr } = await sb.storage.from('bukti').upload(path, file, {
+      cacheControl: '3600', upsert: false
+    });
+    if (upErr) throw upErr;
+
+    const { data: urlData } = sb.storage.from('bukti').getPublicUrl(path);
+    const buktiUrl = urlData.publicUrl;
+
+    const username = localStorage.getItem('loginUser') || null;
+    const { error: insErr } = await sb.from('orders').insert([{
+      package: currentBeli.package,
+      price: currentBeli.price,
+      wa: wa,
+      bukti_url: buktiUrl,
+      status: 'pending',
+      username
+    }]);
+    if (insErr) throw insErr;
+
+    const embed = {
+      title: '🛒 ORDER BARU — ZenooStudio',
+      color: 0xffd700,
+      fields: [
+        { name: 'Paket', value: currentBeli.label, inline: true },
+        { name: 'Harga', value: 'Rp ' + currentBeli.price.toLocaleString('id-ID'), inline: true },
+        { name: 'WhatsApp', value: wa, inline: false },
+        { name: 'Username', value: username || 'Guest', inline: true },
+        { name: 'Bukti TF', value: '[Klik untuk lihat](' + buktiUrl + ')', inline: false }
+      ],
+      timestamp: new Date().toISOString(),
+      footer: { text: 'ZenooStudio Store' }
+    };
+
+    await fetch(DISCORD_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ embeds: [embed] })
+    });
+
+    toast('Bukti terkirim! Tunggu kode di WhatsApp.','ok','Berhasil');
+    closeBeli();
+  } catch (err) {
+    console.error(err);
+    toast(err.message || 'Gagal mengirim.','err','Error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Kirim Bukti';
+  }
+}
+
+// ===== MAIN TABS =====
+function switchMainTab(name) {
+  ['tools','toko','potong'].forEach(function(n) {
+    const panel = $('panel' + n.charAt(0).toUpperCase() + n.slice(1));
+    const btn = $('tabBtn' + n.charAt(0).toUpperCase() + n.slice(1));
+    if (panel) panel.classList.toggle('on', n === name);
+    if (btn) btn.classList.toggle('on', n === name);
+  });
+}
+
+// ===== POTONG MUSIK =====
+let trimFileObj = null;
+let trimDuration = 0;
+const trimPlayer = $('trimPlayer');
+
+function fmtTrim(s) {
+  if (!isFinite(s) || s < 0) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + String(sec).padStart(2, '0');
+}
+
+function updateTrimPreview() {
+  if (!trimDuration) {
+    if ($('trimPreview')) $('trimPreview').textContent = 'Durasi potong: —';
+    return;
+  }
+  const start = (parseFloat($('trimStart').value) / 1000) * trimDuration;
+  const end = (parseFloat($('trimEnd').value) / 1000) * trimDuration;
+  const dur = Math.max(0, end - start);
+  if ($('trimStartText')) $('trimStartText').textContent = fmtTrim(start);
+  if ($('trimEndText')) $('trimEndText').textContent = fmtTrim(end);
+  if ($('trimPreview')) $('trimPreview').textContent = 'Durasi potong: ' + fmtTrim(dur) + '  (' + dur.toFixed(1) + 's)';
+}
+
+if ($('trimFile')) {
+  $('trimFile').addEventListener('change', async function(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    trimFileObj = f;
+    if ($('trimFileName')) $('trimFileName').textContent = f.name;
+    const url = URL.createObjectURL(f);
+    trimPlayer.src = url;
+    const box = $('trimPlayerBox');
+    if (box) box.classList.remove('empty');
+    if ($('trimPlayBtn')) $('trimPlayBtn').disabled = false;
+    if ($('trimPlayerTitle')) $('trimPlayerTitle').textContent = f.name;
+    if ($('trimPlayerSub')) $('trimPlayerSub').textContent = 'Siap dipotong';
+    trimPlayer.onloadedmetadata = function() {
+      trimDuration = trimPlayer.duration || 0;
+      if ($('trimTimeDur')) $('trimTimeDur').textContent = fmtTrim(trimDuration);
+      if ($('trimStart')) $('trimStart').value = 0;
+      if ($('trimEnd')) $('trimEnd').value = 1000;
+      updateTrimPreview();
+      if ($('trimDownloadBtn')) $('trimDownloadBtn').disabled = false;
+    };
+  });
+}
+
+if ($('trimPlayBtn')) {
+  $('trimPlayBtn').addEventListener('click', async function() {
+    if (!trimPlayer.src) return;
+    try {
+      if (trimPlayer.paused) {
+        // play from start marker
+        const start = (parseFloat($('trimStart').value) / 1000) * trimDuration;
+        const end = (parseFloat($('trimEnd').value) / 1000) * trimDuration;
+        if (trimPlayer.currentTime < start || trimPlayer.currentTime >= end) {
+          trimPlayer.currentTime = start;
+        }
+        await trimPlayer.play();
+        $('trimPlayBtn').textContent = '⏸';
+      } else {
+        trimPlayer.pause();
+        $('trimPlayBtn').textContent = '▶';
+      }
+    } catch (err) {
+      toast(err.message || 'Gagal putar', 'err', 'Preview');
+    }
+  });
+}
+
+if (trimPlayer) {
+  trimPlayer.addEventListener('timeupdate', function() {
+    if (!trimDuration) return;
+    const end = (parseFloat($('trimEnd').value) / 1000) * trimDuration;
+    if (trimPlayer.currentTime >= end) {
+      trimPlayer.pause();
+      if ($('trimPlayBtn')) $('trimPlayBtn').textContent = '▶';
+    }
+    if ($('trimSeekFill')) $('trimSeekFill').style.width = ((trimPlayer.currentTime / trimDuration) * 100) + '%';
+    if ($('trimSeekBar')) $('trimSeekBar').value = Math.round((trimPlayer.currentTime / trimDuration) * 1000);
+    if ($('trimTimeCur')) $('trimTimeCur').textContent = fmtTrim(trimPlayer.currentTime);
+  });
+  trimPlayer.addEventListener('ended', function() {
+    if ($('trimPlayBtn')) $('trimPlayBtn').textContent = '▶';
+  });
+  trimPlayer.addEventListener('play', function() {
+    if ($('trimPlayBtn')) $('trimPlayBtn').textContent = '⏸';
+  });
+  trimPlayer.addEventListener('pause', function() {
+    if ($('trimPlayBtn')) $('trimPlayBtn').textContent = '▶';
+  });
+}
+
+if ($('trimSeekBar')) {
+  $('trimSeekBar').addEventListener('input', function() {
+    if (!trimDuration) return;
+    trimPlayer.currentTime = (parseFloat($('trimSeekBar').value) / 1000) * trimDuration;
+    if ($('trimSeekFill')) $('trimSeekFill').style.width = ($('trimSeekBar').value / 10) + '%';
+  });
+}
+
+if ($('trimStart')) $('trimStart').addEventListener('input', function() {
+  let s = parseFloat($('trimStart').value);
+  let e = parseFloat($('trimEnd').value);
+  if (s > e) { s = e; $('trimStart').value = s; }
+  updateTrimPreview();
+});
+if ($('trimEnd')) $('trimEnd').addEventListener('input', function() {
+  let s = parseFloat($('trimStart').value);
+  let e = parseFloat($('trimEnd').value);
+  if (e < s) { e = s; $('trimEnd').value = e; }
+  updateTrimPreview();
+});
+
+if ($('trimDownloadBtn')) {
+  $('trimDownloadBtn').addEventListener('click', async function() {
+    if (!trimFileObj || !trimDuration) return toast('Pilih file dulu.', 'info', 'Potong');
+    const start = (parseFloat($('trimStart').value) / 1000) * trimDuration;
+    const end = (parseFloat($('trimEnd').value) / 1000) * trimDuration;
+    if (end - start < 0.15) return toast('Durasi potong terlalu pendek.', 'err', 'Potong');
+
+    const btn = $('trimDownloadBtn');
+    btn.disabled = true;
+    btn.textContent = 'Memotong...';
+
+    try {
+      const ab = await trimFileObj.arrayBuffer();
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const srcBuf = await ctx.decodeAudioData(ab);
+      const rate = srcBuf.sampleRate;
+      const startFrame = Math.floor(start * rate);
+      const endFrame = Math.min(Math.floor(end * rate), srcBuf.length);
+      const frames = Math.max(1, endFrame - startFrame);
+      const out = ctx.createBuffer(srcBuf.numberOfChannels, frames, rate);
+      for (let c = 0; c < srcBuf.numberOfChannels; c++) {
+        const src = srcBuf.getChannelData(c);
+        const dst = out.getChannelData(c);
+        for (let i = 0; i < frames; i++) dst[i] = src[startFrame + i] || 0;
+      }
+      try { await ctx.close(); } catch (_) {}
+
+      btn.textContent = 'Encode MP3...';
+      const blob = await bufferToMp3(out);
+      const base = (trimFileObj.name || 'audio').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_') || 'audio';
+      const dl = document.createElement('a');
+      dl.href = URL.createObjectURL(blob);
+      dl.download = base + '_cut.mp3';
+      dl.click();
+      URL.revokeObjectURL(dl.href);
+      toast('Berhasil dipotong!', 'ok', 'Selesai');
+    } catch (err) {
+      toast(err.message || 'Gagal potong', 'err', 'Error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Potong & Download MP3';
+    }
+  });
+}
+
+// Init
+initializeThemeSwitcher();
+updateTotalUsers();
+updatePremiumCount();
+updateTotalMusic();
+startOnlinePresence();
+initializeLoginSession();
+renderHistory();
+setInterval(function(){ try{ updatePremiumCount(); }catch(_){} }, 60000);
+setInterval(function(){ renderHistory(true); }, 60000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderHistory(true); });
+try{updateModeLocks();}catch(_){}
+try{updateLinkInputUI();}catch(_){}
+try{updateStoreVisibility(null);}catch(_){}
+updateEventBanner();
+let _lastEventActive = isFreeEventActive();
+setInterval(function(){
+  updateEventBanner();
+  const nowActive = isFreeEventActive();
+  if (nowActive !== _lastEventActive) {
+    _lastEventActive = nowActive;
+    if (isLoggedIn) refreshLimit();
+    else updateLimitUI(0, false);
+    if (nowActive) toast('Event Free 5× aktif 24 jam!','ok','Event');
+    else toast('Event Free 5× berakhir. Limit kembali ' + getEffectiveFreeLimit() + '/hari.','info','Event');
+  }
+}, 1000);
+</script>
+<!-- PANEL ADMIN LENGKAP (USER, LIMIT, PREMIUM & KODE REDEEM) -->
+<div id="admin-panel" style="display: none; max-width: 920px; margin: 30px auto; padding: 20px; background: #141418; border: 2px solid #5865F2; border-radius: 14px; color: #fff; font-family: sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+    <h2 style="margin: 0; font-size: 20px;">👑 Panel Admin — ZenooStudio</h2>
+    <button onclick="muatSemuaDataAdmin()" style="padding: 8px 14px; background: #5865F2; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">🔄 Refresh Semua</button>
+  </div>
+
+  <div style="background: #1c1c24; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #2e2e3a;">
+    <h3 style="margin: 0 0 12px 0; font-size: 16px; color: #7cf0c6;">➕ Buat Akun Baru</h3>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <input type="text" id="admin-new-username" placeholder="Username baru" autocomplete="off" style="padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff; flex: 1; min-width: 150px;">
+      <input type="password" id="admin-new-password" placeholder="Password (minimal 3 karakter)" autocomplete="new-password" style="padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff; flex: 1; min-width: 180px;">
+      <button onclick="buatAkunAdmin()" style="padding: 8px 16px; background: #22c55e; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">Buat Akun</button>
+    </div>
+    <small style="display: block; margin-top: 8px; color: #aaa;">Password akan disimpan mengikuti mekanisme login aplikasi saat ini.</small>
+  </div>
+
+  <!-- BAGIAN 1: BUAT KODE REDEEM -->
+  <div style="background: #1c1c24; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #2e2e3a;">
+    <h3 style="margin: 0 0 12px 0; font-size: 16px; color: #ffd93d;">🎟️ Buat & Kelola Kode Redeem</h3>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+      <input type="text" id="new-code-text" placeholder="Kode (kosongkan = acak)" style="padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff; flex: 1; min-width: 150px;">
+      <select id="new-code-plan" style="padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff;">
+        <option value="premium">Paket: Premium</option>
+        <option value="pro">Paket: Pro</option>
+        <option value="free">Paket: FREE (3 / DAY)</option>
+      </select>
+      <input type="number" id="new-code-days" value="30" min="1" placeholder="Hari" style="width: 75px; padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff;">
+      <input type="number" id="new-code-uses" value="1" min="1" placeholder="Kuota" style="width: 75px; padding: 8px; background: #141418; border: 1px solid #3a3a48; border-radius: 6px; color: #fff;">
+      <button onclick="buatKodeRedeem()" style="padding: 8px 16px; background: #22c55e; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">+ Buat Kode</button>
+    </div>
+    <div id="admin-code-list" style="font-size: 13px; color: #ccc;"></div>
+  </div>
+
+  <!-- BAGIAN 2: KELOLA USER, LIMIT & STATUS PREMIUM -->
+  <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #7cf0c6;">👥 Daftar Pengguna & Limit Harian</h3>
+  <input type="text" id="admin-search" onkeyup="filterUserAdmin()" placeholder="Cari username..." style="width: 100%; padding: 10px; margin-bottom: 14px; background: #1e1e26; border: 1px solid #333; border-radius: 8px; color: #fff; box-sizing: border-box;">
+
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+      <thead>
+        <tr style="border-bottom: 1px solid #2a2a35; color: #aaa;">
+          <th style="padding: 10px;">Username</th>
+          <th style="padding: 10px;">Discord</th>
+          <th style="padding: 10px;">Paket</th>
+          <th style="padding: 10px;">Terpakai</th>
+          <th style="padding: 10px;">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="admin-user-list"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let semuaUser = [];
+let adminUserAktif = '';
+let adminAksesDiizinkan = false;
+let adminCheckVersion = 0;
+let adminCheckInFlight = false;
+let adminLastCheckAt = 0;
+const ADMIN_PERMISSION_REFRESH_MS = 30000;
+
+function adminFlag(value) {
+  return value === true || value === 'true' || value === 1 || value === '1';
+}
+
+function sembunyikanPanelAdmin() {
+  adminAksesDiizinkan = false;
+  const panel = document.getElementById('admin-panel');
+  if (panel) panel.style.display = 'none';
+  const userList = document.getElementById('admin-user-list');
+  if (userList) userList.replaceChildren();
+  const codeList = document.getElementById('admin-code-list');
+  if (codeList) codeList.replaceChildren();
+  const newUsername = document.getElementById('admin-new-username');
+  if (newUsername) newUsername.value = '';
+  const newPassword = document.getElementById('admin-new-password');
+  if (newPassword) newPassword.value = '';
+  const newCode = document.getElementById('new-code-text');
+  if (newCode) newCode.value = '';
+  semuaUser = [];
+}
+
+function bolehAksesAdmin() {
+  const userLogin = localStorage.getItem('loginUser');
+  if (isLoggedIn === true && activeUser && activeUser.username === userLogin &&
+      activeUser.login_method === 'manual' && activeUser.is_admin === true && adminAksesDiizinkan &&
+      adminUserAktif && userLogin === adminUserAktif) return true;
+  if (!isLoggedIn || userLogin !== adminUserAktif) {
+    adminCheckVersion++;
+    adminCheckInFlight = false;
+    adminLastCheckAt = 0;
+    adminUserAktif = userLogin || '';
+    sembunyikanPanelAdmin();
+  }
+  return false;
+}
+
+async function cekAksesAdmin() {
+  const userLogin = localStorage.getItem('loginUser');
+  if (userLogin && isLoggedIn === true && activeUser &&
+      activeUser.username === userLogin && activeUser.login_method === 'discord') {
+    adminCheckVersion++;
+    adminCheckInFlight = false;
+    adminLastCheckAt = 0;
+    adminUserAktif = userLogin;
+    sembunyikanPanelAdmin();
+    return;
+  }
+  if (!userLogin || isLoggedIn !== true) {
+    if (adminUserAktif || adminAksesDiizinkan || adminCheckInFlight) {
+      adminCheckVersion++;
+      adminCheckInFlight = false;
+      adminLastCheckAt = 0;
+      sembunyikanPanelAdmin();
+    }
+    if (!userLogin) adminUserAktif = '';
+    if (!userLogin) setActiveUserFromRow(null);
+    return;
+  }
+
+  if (adminUserAktif !== userLogin) {
+    adminCheckVersion++;
+    adminCheckInFlight = false;
+    adminLastCheckAt = 0;
+    adminUserAktif = userLogin;
+    sembunyikanPanelAdmin();
+  }
+
+  if (activeUser && activeUser.username === userLogin &&
+      activeUser.login_method === 'manual' && activeUser.is_admin === true) {
+    const wasAuthorized = adminAksesDiizinkan;
+    adminAksesDiizinkan = true;
+    document.getElementById('admin-panel').style.display = 'block';
+    if (!wasAuthorized) await muatSemuaDataAdmin();
+  }
+
+  if (adminCheckInFlight || Date.now() - adminLastCheckAt < ADMIN_PERMISSION_REFRESH_MS) return;
+  const version = ++adminCheckVersion;
+  adminCheckInFlight = true;
+
+  try {
+    const { data, error } = await sb.from('rezzz-audio')
+      .select('is_admin')
+      .eq('username', userLogin)
+      .maybeSingle();
+    if (version !== adminCheckVersion || localStorage.getItem('loginUser') !== userLogin) return;
+    adminLastCheckAt = Date.now();
+    if (error) {
+      if (activeUser && activeUser.username === userLogin) {
+        activeUser = { ...activeUser, is_admin: false };
+      }
+      console.warn('Pemeriksaan akses admin gagal:', error.message);
+      sembunyikanPanelAdmin();
+      return;
+    }
+
+    if (!activeUser || activeUser.username !== userLogin) {
+      setActiveUserFromRow({ username: userLogin, is_admin: data && data.is_admin });
+    } else {
+      activeUser = { ...activeUser, is_admin: !!data && data.is_admin === true };
+    }
+
+    const wasAuthorized = adminAksesDiizinkan;
+    if (activeUser && activeUser.username === userLogin &&
+        activeUser.login_method === 'manual' && activeUser.is_admin === true) {
+      adminAksesDiizinkan = true;
+      document.getElementById('admin-panel').style.display = 'block';
+      if (!wasAuthorized) await muatSemuaDataAdmin();
+    } else {
+      sembunyikanPanelAdmin();
+    }
+  } catch (error) {
+    if (version === adminCheckVersion) {
+      adminLastCheckAt = Date.now();
+      if (activeUser && activeUser.username === userLogin) {
+        activeUser = { ...activeUser, is_admin: false };
+      }
+      sembunyikanPanelAdmin();
+      console.warn('Pemeriksaan akses admin gagal:', error);
+    }
+  } finally {
+    if (version === adminCheckVersion) adminCheckInFlight = false;
+  }
+}
+
+async function muatSemuaDataAdmin() {
+  if (!bolehAksesAdmin()) return;
+  await Promise.all([muatDaftarUser(), muatDaftarKode()]);
+}
+
+async function muatDaftarUser() {
+  if (!bolehAksesAdmin()) return;
+  const { data, error } = await sb.from('rezzz-audio')
+    .select('username,is_admin,discord_member,is_premium,is_pro,plan,premium_until,daily_limit,daily_count,last_reset');
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal memuat pengguna: ' + error.message);
+    return;
+  }
+  semuaUser = data || [];
+  tampilkanTabelUser(semuaUser);
+}
+
+async function buatAkunAdmin() {
+  if (!bolehAksesAdmin()) return;
+  const username = document.getElementById('admin-new-username').value.trim();
+  const password = document.getElementById('admin-new-password').value.trim();
+  if (!username || !password) {
+    alert('Username dan password wajib diisi.');
+    return;
+  }
+  if (password.length < 3) {
+    alert('Password minimal 3 karakter.');
+    return;
+  }
+
+  const { data: existing, error: lookupError } = await sb.from('rezzz-audio')
+    .select('username')
+    .eq('username', username)
+    .maybeSingle();
+  if (!bolehAksesAdmin()) return;
+  if (lookupError) {
+    alert('Gagal memeriksa username: ' + lookupError.message);
+    return;
+  }
+  if (existing) {
+    alert('Username sudah dipakai.');
+    return;
+  }
+
+  const { error } = await sb.from('rezzz-audio').insert([{
+    username: username,
+    password: password,
+    is_admin: false,
+    is_premium: false,
+    is_pro: false,
+    plan: null,
+    premium_until: null,
+    daily_limit: DEFAULT_DAILY_LIMIT,
+    daily_count: 0,
+    last_reset: new Date().toISOString(),
+    device_id: '[]',
+    fingerprint: null
+  }]);
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal membuat akun: ' + error.message);
+    return;
+  }
+
+  document.getElementById('admin-new-username').value = '';
+  document.getElementById('admin-new-password').value = '';
+  alert('Akun berhasil dibuat.');
+  await Promise.all([muatDaftarUser(), updateTotalUsers()]);
+}
+
+function tampilkanTabelUser(daftar) {
+  if (!bolehAksesAdmin()) return;
+  const tbody = document.getElementById('admin-user-list');
+  tbody.replaceChildren();
+  daftar.forEach(function(u) {
+    const row = document.createElement('tr');
+    row.style.borderBottom = '1px solid #22222a';
+
+    const accountCell = document.createElement('td');
+    accountCell.style.padding = '10px';
+    const username = document.createElement('strong');
+    username.textContent = u.username || '';
+    const expiry = document.createElement('small');
+    expiry.style.color = '#888';
+    const accountLimit = Number(u.daily_limit);
+    const userPlan = String(u.plan || '').toLowerCase();
+    const hasVisiblePackage = !!userPlan && !!u.premium_until;
+    expiry.textContent = hasVisiblePackage
+      ? (userPlan.toUpperCase() + ' · Exp: ' + new Date(u.premium_until).toLocaleDateString('id-ID'))
+      : (accountLimit === DEFAULT_DAILY_LIMIT ? 'Kuota dasar · 6/hari' : '');
+    accountCell.append(username, document.createElement('br'), expiry);
+    row.appendChild(accountCell);
+
+    const discordCell = document.createElement('td');
+    discordCell.style.padding = '10px';
+    discordCell.textContent = adminFlag(u.discord_member) ? '✅ Join' : '❌ Belum';
+    row.appendChild(discordCell);
+
+    const premiumActive = adminFlag(u.is_premium) && (!u.premium_until || new Date(u.premium_until) > new Date());
+    const hasRedeemedFreePlan = !premiumActive && userPlan === 'free';
+    const planSelect = document.createElement('select');
+    planSelect.style.cssText = 'padding:6px;background:#1e1e26;color:#fff;border:1px solid #333;border-radius:6px';
+    const planOptions = hasRedeemedFreePlan
+      ? [['redeem_free', 'FREE (3 / DAY) · via kode'], ['default', 'Default (6 / DAY)'], ['premium', 'Premium'], ['pro', 'Pro']]
+      : [['default', 'Default (6 / DAY)'], ['premium', 'Premium'], ['pro', 'Pro']];
+    planOptions.forEach(function(optionData) {
+      const option = document.createElement('option');
+      option.value = optionData[0];
+      option.textContent = optionData[1];
+      option.selected = optionData[0] === (premiumActive ? (adminFlag(u.is_pro) ? 'pro' : 'premium') : (hasRedeemedFreePlan ? 'redeem_free' : 'default'));
+      if (optionData[0] === 'redeem_free') option.disabled = true;
+      planSelect.appendChild(option);
+    });
+    const planCell = document.createElement('td');
+    planCell.style.padding = '10px';
+    planCell.appendChild(planSelect);
+    row.appendChild(planCell);
+
+    const usedInput = document.createElement('input');
+    usedInput.type = 'number';
+    usedInput.min = '0';
+    usedInput.step = '1';
+    usedInput.value = String(isInCurrentDailyWindow(u, new Date()) ? (Number(u.daily_count) || 0) : 0);
+    usedInput.style.cssText = 'width:55px;padding:6px;background:#1e1e26;color:#fff;border:1px solid #333';
+    const usedCell = document.createElement('td');
+    usedCell.style.padding = '10px';
+    usedCell.appendChild(usedInput);
+    row.appendChild(usedCell);
+
+    const actions = document.createElement('td');
+    actions.style.cssText = 'padding:10px;white-space:nowrap';
+    const saveButton = document.createElement('button');
+    saveButton.textContent = 'Simpan';
+    saveButton.style.cssText = 'padding:6px 10px;background:#22c55e;color:#000;font-weight:bold;border:0;border-radius:6px;cursor:pointer';
+    saveButton.addEventListener('click', function() {
+      simpanDataUser(u.username, planSelect, usedInput, u);
+    });
+    const resetButton = document.createElement('button');
+    resetButton.textContent = 'Reset 0';
+    resetButton.style.cssText = 'padding:6px 10px;background:#3b82f6;color:#fff;border:0;border-radius:6px;cursor:pointer;margin-left:4px';
+    resetButton.addEventListener('click', function() {
+      resetLimitUser(u.username);
+    });
+    actions.append(saveButton, resetButton);
+    row.appendChild(actions);
+    tbody.appendChild(row);
+  });
+}
+
+async function simpanDataUser(username, planSelect, usedInput, currentUser) {
+  if (!bolehAksesAdmin()) return;
+  const planBaru = planSelect.value;
+  const usedBaru = Number(usedInput.value);
+  if (!Number.isInteger(usedBaru) || usedBaru < 0) {
+    alert('Limit terpakai harus berupa bilangan bulat 0 atau lebih.');
+    return;
+  }
+  const isFreeCodePlan = planBaru === 'redeem_free';
+  const isStandard = planBaru === 'default';
+  const aktifSampai = isStandard ? null
+    : (isFreeCodePlan ? currentUser.premium_until : new Date(Date.now() + 30 * 86400000).toISOString());
+  const { error } = await sb.from('rezzz-audio').update({
+    is_premium: !isStandard && !isFreeCodePlan,
+    is_pro: planBaru === 'pro',
+    plan: isStandard ? null : (isFreeCodePlan ? 'free' : planBaru),
+    premium_until: aktifSampai,
+    daily_limit: isFreeCodePlan
+      ? (adminFlag(currentUser.discord_member) ? DEFAULT_DAILY_LIMIT : REDEEM_FREE_LIMIT)
+      : DEFAULT_DAILY_LIMIT,
+    daily_count: usedBaru,
+    last_reset: new Date().toISOString()
+  }).eq('username', username);
+
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal menyimpan data pengguna: ' + error.message);
+    return;
+  }
+  alert('✅ Data user berhasil diperbarui!');
+  await muatDaftarUser();
+}
+
+async function resetLimitUser(username) {
+  if (!bolehAksesAdmin()) return;
+  const { error } = await sb.from('rezzz-audio').update({
+    daily_count: 0,
+    last_reset: new Date().toISOString()
+  }).eq('username', username);
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal mereset limit: ' + error.message);
+    return;
+  }
+  alert('✅ Limit harian user direset ke 0!');
+  await muatDaftarUser();
+}
+
+function filterUserAdmin() {
+  if (!bolehAksesAdmin()) return;
+  const q = document.getElementById('admin-search').value.toLowerCase();
+  tampilkanTabelUser(semuaUser.filter(u => (u.username || '').toLowerCase().includes(q)));
+}
+
+async function buatKodeRedeem() {
+  if (!bolehAksesAdmin()) return;
+  let kode = document.getElementById('new-code-text').value.trim().toUpperCase();
+  if (!kode) kode = 'ZENOO-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  const plan = document.getElementById('new-code-plan').value;
+  const days = Number(document.getElementById('new-code-days').value);
+  const maxUses = Number(document.getElementById('new-code-uses').value);
+  if (!Number.isInteger(days) || days < 1 || !Number.isInteger(maxUses) || maxUses < 1) {
+    alert('Durasi dan kuota penggunaan harus berupa bilangan bulat minimal 1.');
+    return;
+  }
+
+  const { error } = await sb.from('redeem_codes').insert({
+    code: kode,
+    plan: plan,
+    is_pro: plan === 'pro',
+    days: days,
+    multi_use: maxUses > 1,
+    used: false,
+    max_uses: maxUses,
+    use_count: 0
+  });
+
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal membuat kode: ' + error.message);
+  } else {
+    document.getElementById('new-code-text').value = '';
+    alert('✅ Kode berhasil dibuat: ' + kode);
+    await muatDaftarKode();
+  }
+}
+
+async function muatDaftarKode() {
+  if (!bolehAksesAdmin()) return;
+  const { data, error } = await sb.from('redeem_codes')
+    .select('code,plan,days,is_pro,multi_use,used,max_uses,use_count,expires_at');
+  if (!bolehAksesAdmin()) return;
+  const container = document.getElementById('admin-code-list');
+  if (error) {
+    container.textContent = 'Gagal memuat kode redeem: ' + error.message;
+    return;
+  }
+  container.replaceChildren();
+  if (!data || data.length === 0) {
+    const empty = document.createElement('i');
+    empty.textContent = 'Belum ada kode redeem aktif.';
+    container.appendChild(empty);
+    return;
+  }
+
+  data.forEach(function(c) {
+    const item = document.createElement('div');
+    item.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#141418;border-radius:6px;margin-bottom:6px;gap:8px';
+    const description = document.createElement('span');
+    const status = adminFlag(c.multi_use) ? (Number(c.use_count) || 0) + '/' + c.max_uses : (adminFlag(c.used) ? 'Sudah dipakai' : 'Belum dipakai');
+    const codePlan = String(c.plan || '').toLowerCase();
+    const planLabel = codePlan === 'free'
+      ? 'FREE (3 / DAY)'
+      : (codePlan === 'pro' || (!codePlan && adminFlag(c.is_pro)) ? 'PRO' : 'PREMIUM');
+    description.textContent = (c.code || '') + ' — ' + planLabel +
+      ' (' + c.days + ' hari) | Terpakai: ' + status +
+      (c.expires_at ? ' | Kedaluwarsa: ' + new Date(c.expires_at).toLocaleDateString('id-ID') : '');
+    description.style.color = '#ffd93d';
+    const deleteButton = document.createElement('button');
+    deleteButton.textContent = 'Hapus';
+    deleteButton.style.cssText = 'background:#ef4444;color:#fff;border:0;padding:4px 8px;border-radius:4px;cursor:pointer';
+    deleteButton.addEventListener('click', function() {
+      hapusKodeRedeem(c.code);
+    });
+    item.append(description, deleteButton);
+    container.appendChild(item);
+  });
+}
+
+async function hapusKodeRedeem(kode) {
+  if (!bolehAksesAdmin()) return;
+  if (!confirm('Hapus kode redeem ' + kode + '?')) return;
+  if (!bolehAksesAdmin()) return;
+  const { error } = await sb.from('redeem_codes').delete().eq('code', kode);
+  if (!bolehAksesAdmin()) return;
+  if (error) {
+    alert('Gagal menghapus kode redeem: ' + error.message);
+    return;
+  }
+  await muatDaftarKode();
+}
+
+cekAksesAdmin();
+setInterval(cekAksesAdmin, 2000);
+</script>
+</body>
+
+<!-- Mirrored from https://www.rezzzaudio.cloud/ by HTTrack Website Copier/3.x [XR&CO], Fri, 04 Dec 2026 17:54:03 GMT -->
+</html>
